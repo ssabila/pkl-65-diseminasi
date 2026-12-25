@@ -110,7 +110,7 @@ const handleDismiss = async () => {
             alertConfig.container
         ]">
         <div class="flex items-start gap-3">
-            <!-- Icon -->
+            
             <div class="flex-shrink-0">
                 <svg
                     :class="[sizeConfig.icon, alertConfig.iconColor]"
@@ -120,7 +120,7 @@ const handleDismiss = async () => {
                 </svg>
             </div>
 
-            <!-- Content -->
+            
             <div class="flex-1 min-w-0">
                 <h3 v-if="title" :class="[sizeConfig.title, 'font-medium mb-1', alertConfig.text]">
                     {{ title }}
@@ -130,7 +130,7 @@ const handleDismiss = async () => {
                 </p>
             </div>
 
-            <!-- Dismiss button -->
+            
             <button
                 v-if="dismissible"
                 class="flex-shrink-0 ml-2 p-1 rounded-md hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer"

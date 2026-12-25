@@ -24,7 +24,7 @@ const chartOptions = computed(() => ({
     colors: props.colors,
     plotOptions: {
         bar: {
-            horizontal: true, // Horizontal bars
+            horizontal: true, 
             columnWidth: '55%',
             borderRadius: 4,
             borderRadiusApplication: 'end',

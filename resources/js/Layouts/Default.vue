@@ -7,13 +7,13 @@ import NavSidebarDesktop from '@/Components/NavSidebarDesktop.vue'
 import AdminNavbar from '@/Components/AdminNavbar.vue'
 
 const page = usePage()
-const isSidebarOpen = ref(true) // Default terbuka
+const isSidebarOpen = ref(true) 
 const isLayoutReady = ref(false)
 const isMobile = ref(false)
 
 const checkMobile = () => {
     isMobile.value = window.innerWidth < 1024
-    // Auto close sidebar on mobile, keep open on desktop
+    
     if (!isMobile.value && !isSidebarOpen.value) {
         const savedState = localStorage.getItem('sidebarOpen')
         if (savedState === null || savedState === 'true') {
@@ -35,14 +35,14 @@ const closeSidebar = () => {
 }
 
 const handleClickAway = (event) => {
-    // Hanya auto-close di mobile
+    
     if (!isMobile.value) return
     
     const sidebar = document.querySelector('[data-sidebar]')
     const sidebarContent = document.querySelector('[data-sidebar-content]')
     const hamburger = event.target.closest('button[aria-label="Toggle sidebar"]')
     
-    // Jangan close kalau klik hamburger
+    
     if (hamburger) return
 
     if (
@@ -67,12 +67,12 @@ onMounted(() => {
     document.addEventListener('keydown', handleKeyDown)
     window.addEventListener('resize', checkMobile)
 
-    // Load saved state
+    
     const savedState = localStorage.getItem('sidebarOpen')
     if (savedState !== null) {
         isSidebarOpen.value = savedState === 'true'
     } else {
-        // Default: terbuka di desktop, tertutup di mobile
+        
         isSidebarOpen.value = !isMobile.value
     }
     
@@ -87,7 +87,7 @@ onUnmounted(() => {
     window.removeEventListener('resize', checkMobile)
 })
 
-// Watch perubahan sidebar state
+
 watch(isSidebarOpen, (newVal) => {
     console.log('Sidebar state changed to:', newVal)
 })
@@ -99,13 +99,13 @@ watch(isSidebarOpen, (newVal) => {
         :class="{ 'opacity-0': !isLayoutReady }"
         role="document">
 
-        <!-- Overlay untuk mobile -->
+        
         <div
             v-if="isMobile && isSidebarOpen"
             class="fixed inset-0 bg-black/30 z-40"
             @click="closeSidebar"></div>
 
-        <!-- Floating Hamburger Button (when sidebar is closed) -->
+        
         <button
             v-if="!isSidebarOpen"
             type="button"
@@ -127,7 +127,7 @@ watch(isSidebarOpen, (newVal) => {
 
 
 
-        <!-- Sidebar -->
+        
         <NavSidebarDesktop
             data-sidebar
             role="navigation"
@@ -141,12 +141,12 @@ watch(isSidebarOpen, (newVal) => {
             @close="closeSidebar"
             @toggle="toggleSidebar" />
 
-        <!-- MAIN WRAPPER -->
+        
         <div class="flex flex-col min-h-screen">
-            <!-- Admin Navbar -->
+            
             <AdminNavbar />
             
-            <!-- Main Content -->
+            
             <main
                 :class="[
                     'flex-1 transition-all duration-300',

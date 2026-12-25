@@ -382,7 +382,7 @@ watch(
 
 <template>
     <section class="relative">
-        <!-- Error Alert -->
+        
         <div
             v-if="error"
             role="alert"
@@ -390,7 +390,7 @@ watch(
             {{ error }}
         </div>
 
-        <!-- Loading Overlay -->
+        
         <div
             v-if="loading"
             role="status"
@@ -400,7 +400,7 @@ watch(
                 :style="{ borderColor: 'var(--primary-color)' }"></span>
         </div>
 
-        <!-- Table Controls -->
+        
         <header
             class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-4">
             <div

@@ -1,61 +1,48 @@
 <?php
 
-/*
- * Set specific configuration variables here
- */
+
 return [
 
-    /*
-    |--------------------------------------------------------------------------
-    | Image Driver
-    |--------------------------------------------------------------------------
-    | Avatar use Intervention Image library to process image.
-    | Meanwhile, Intervention Image supports "GD Library" and "Imagick" to process images
-    | internally. You may choose one of them according to your PHP
-    | configuration. By default PHP's "GD Library" implementation is used.
-    |
-    | Supported: "gd", "imagick"
-    |
-    */
+    
     'driver' => env('IMAGE_DRIVER', 'gd'),
 
-    // Initial generator class
+    
     'generator' => \Laravolt\Avatar\Generator\DefaultGenerator::class,
 
-    // Whether all characters supplied must be replaced with their closest ASCII counterparts
+    
     'ascii' => false,
 
-    // Image shape: circle or square
+    
     'shape' => 'circle',
 
-    // Image width, in pixel
+    
     'width' => 100,
 
-    // Image height, in pixel
+    
     'height' => 100,
 
-    // Number of characters used as initials. If name consists of single word, the first N character will be used
+    
     'chars' => 2,
 
-    // font size
+    
     'fontSize' => 48,
 
-    // convert initial letter in uppercase
+    
     'uppercase' => false,
 
-    // Right to Left (RTL)
+    
     'rtl' => false,
 
-    // Fonts used to render text.
-    // If contains more than one fonts, randomly selected based on name supplied
+    
+    
     'fonts' => [__DIR__ . '/../fonts/Inter-Medium.ttf'],
 
-    // List of foreground colors to be used, randomly selected based on name supplied
+    
     'foregrounds' => [
         '#FFFFFF',
     ],
 
-    // List of background colors to be used, randomly selected based on name supplied
+    
     'backgrounds' => [
         '#f44336',
         '#E91E63',
@@ -77,26 +64,26 @@ return [
     'border' => [
         'size' => 1,
 
-        // border color, available value are:
-        // 'foreground' (same as foreground color)
-        // 'background' (same as background color)
-        // or any valid hex ('#aabbcc')
+        
+        
+        
+        
         'color' => 'background',
 
-        // border radius, currently only work for SVG
+        
         'radius' => 0,
     ],
 
-    // List of theme name to be used when rendering avatar
-    // Possible values are:
-    // 1. Theme name as string: 'colorful'
-    // 2. Or array of string name: ['grayscale-light', 'grayscale-dark']
-    // 3. Or wildcard "*" to use all defined themes
+    
+    
+    
+    
+    
     'theme' => ['pastel'],
 
-    // Predefined themes
-    // Available theme attributes are:
-    // shape, chars, backgrounds, foregrounds, fonts, fontSize, width, height, ascii, uppercase, and border.
+    
+    
+    
     'themes' => [
         'grayscale-light' => [
             'backgrounds' => ['#edf2f7', '#e2e8f0', '#cbd5e0'],

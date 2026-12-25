@@ -1,16 +1,16 @@
 <template>
   <div>
-    <!-- LOADING STATE -->
+    
     <div v-if="loading" class="p-6 text-center">
       <div class="animate-pulse text-gray-500">Loading data...</div>
     </div>
 
-    <!-- EMPTY STATE -->
+    
     <div v-else-if="rows.length === 0" class="p-6 text-center text-gray-500">
       Tidak ada data history.
     </div>
 
-    <!-- DESKTOP TABLE -->
+    
     <div v-else class="hidden md:block">
       <table class="min-w-full border border-gray-200">
         <thead class="bg-gray-100 border-b">
@@ -37,7 +37,7 @@
       </table>
     </div>
 
-    <!-- MOBILE CARD LIST -->
+    
     <div v-else class="md:hidden flex flex-col gap-3">
       <div
         v-for="row in rows"
@@ -74,5 +74,5 @@ export default {
 </script>
 
 <style scoped>
-/* style kecil jika butuh */
+
 </style>

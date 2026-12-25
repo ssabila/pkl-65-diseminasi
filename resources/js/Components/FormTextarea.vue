@@ -64,12 +64,12 @@ function updateValue(event) {
 
 <template>
     <div class="mb-3">
-        <!-- Label -->
+        
         <label :for="inputId" class="block text-sm font-semibold text-black mb-1">
             {{ label }} <span v-if="required" class="text-red-600">*</span>
         </label>
 
-        <!-- Textarea -->
+        
         <textarea
             :id="inputId"
             :value="modelValue"
@@ -83,12 +83,12 @@ function updateValue(event) {
             @input="updateValue"
         ></textarea>
 
-        <!-- Error -->
+        
         <p v-if="error" :id="`${inputId}-error`" class="mt-1 text-xs text-red-600">
             {{ error }}
         </p>
 
-        <!-- Help text -->
+        
         <p v-if="help && !error" class="mt-1 text-xs text-gray-500">
             {{ help }}
         </p>

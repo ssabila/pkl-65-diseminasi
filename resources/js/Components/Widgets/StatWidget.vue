@@ -1,22 +1,4 @@
-<!--
-  StatWidget - Clean stat card with icon and optional trend
 
-  Features:
-  - Displays title, value, and optional description
-  - Icon on the right with themed background
-  - Optional trend indicator at bottom (up/down)
-  - Horizontal layout optimized for dashboards
-  - Multiple color themes for icon
-
-  Usage:
-  <StatWidget
-    title="Total Users"
-    value="1,234"
-    description="Active this month"
-    :icon="userIconSVG"
-    trend="up"
-    color="blue" />
--->
 <script setup>
 defineProps({
     title: {
@@ -37,7 +19,7 @@ defineProps({
     },
     trend: {
         type: String,
-        default: 'neutral', // can be 'up', 'down', or 'neutral'
+        default: 'neutral', 
         validator: value => ['up', 'down', 'neutral'].includes(value)
     },
     color: {
@@ -58,7 +40,7 @@ const colorClasses = {
 <template>
     <div class="bg-[var(--color-surface)] rounded-lg border border-[var(--color-border)] p-4 sm:p-6">
         <div class="flex items-start justify-between">
-            <!-- Content -->
+            
             <div class="flex-1 min-w-0">
                 <p class="text-xs sm:text-sm font-medium text-[var(--color-text-muted)] mb-1">
                     {{ title }}
@@ -71,7 +53,7 @@ const colorClasses = {
                 </p>
             </div>
 
-            <!-- Icon -->
+            
             <div
                 class="flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-lg border shrink-0"
                 :class="colorClasses[color]">
@@ -85,7 +67,7 @@ const colorClasses = {
             </div>
         </div>
 
-        <!-- Trend indicator at bottom -->
+        
         <div v-if="trend !== 'neutral'" class="mt-4 pt-4 border-t border-[var(--color-border)]">
             <div v-if="trend === 'up'" class="flex items-center gap-1 text-green-600 dark:text-green-400">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor">

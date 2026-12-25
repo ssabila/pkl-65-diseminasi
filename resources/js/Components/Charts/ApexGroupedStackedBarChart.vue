@@ -11,17 +11,17 @@ const props = defineProps({
 
 const chartRef = ref(null);
 
-// Generate colors for each stack within each subgroup
+
 const generateColors = computed(() => {
     const subgroups = props.chartData?.subgroups || [];
     const stacks = props.chartData?.stacks || [];
     const colorList = [];
     
-    // Each subgroup gets a base color, stacks get variations
+    
     subgroups.forEach((_, subgroupIdx) => {
         const baseColor = props.colors[subgroupIdx % props.colors.length];
         stacks.forEach((_, stackIdx) => {
-            // Darken/lighten the base color for different stacks
+            
             const variation = 1 - (stackIdx * 0.15);
             colorList.push(adjustColorBrightness(baseColor, variation));
         });
@@ -30,7 +30,7 @@ const generateColors = computed(() => {
     return colorList.length > 0 ? colorList : props.colors;
 });
 
-// Helper to adjust color brightness
+
 const adjustColorBrightness = (hex, factor) => {
     const r = parseInt(hex.slice(1, 3), 16);
     const g = parseInt(hex.slice(3, 5), 16);
@@ -118,7 +118,7 @@ const chartOptions = computed(() => ({
                     <div class="font-semibold text-gray-800 mb-2 border-b pb-1">${groupName}</div>
             `;
             
-            // Group series by subgroup for better display
+            
             const subgroups = props.chartData?.subgroups || [];
             const stacks = props.chartData?.stacks || [];
             
@@ -145,7 +145,7 @@ const chartOptions = computed(() => ({
                     tooltipHtml += `<div class="text-xs text-gray-500 ml-2">Total: ${subgroupTotal}</div></div>`;
                 });
             } else {
-                // Fallback for simple data format
+                
                 series.forEach((seriesData, idx) => {
                     const seriesName = w.globals.seriesNames[idx];
                     const value = seriesData[dataPointIndex];
@@ -175,10 +175,10 @@ const chartOptions = computed(() => ({
 const series = computed(() => {
     const datasets = props.chartData?.datasets || [];
     
-    // The datasets should already be properly formatted with:
-    // - name: "SubgroupName - StackName"
-    // - group: "SubgroupName" (for stacking)
-    // - data: [values per group]
+    
+    
+    
+    
     
     return datasets.map(dataset => ({
         name: dataset.name,
@@ -205,7 +205,7 @@ defineExpose({ downloadChart });
 
 <template>
     <div>
-        <!-- Legend explanation -->
+        
         <div v-if="chartData?.subgroups?.length > 0" class="mb-4 p-3 bg-gray-50 rounded-lg">
             <div class="text-sm text-gray-600">
                 <strong>Struktur:</strong>

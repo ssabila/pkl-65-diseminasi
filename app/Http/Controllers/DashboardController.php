@@ -35,6 +35,7 @@ class DashboardController extends Controller
                 return [
                     'id' => $visualization->id,
                     'title' => $visualization->title,
+                    'category' => $visualization->category,
                     'interpretation' => Str::limit(strip_tags($visualization->interpretation ?? ''), 140),
                     'riset_name' => $visualization->topic?->riset?->name ?? '-',
                     'topic_name' => $visualization->topic?->name ?? '-',
@@ -73,7 +74,7 @@ class DashboardController extends Controller
 
     public function edit(Visualization $visualization)
     {
-        // Check access - return error response instead of abort
+        
         $risetId = $visualization->topic?->riset_id;
         if (!$risetId) {
             return Inertia::render('Admin/Data', [
@@ -115,6 +116,7 @@ class DashboardController extends Controller
                 'id' => $visualization->id,
                 'topic_id' => $visualization->topic_id,
                 'visualization_type_id' => $visualization->visualization_type_id,
+                'category' => $visualization->category,
                 'title' => $visualization->title,
                 'interpretation' => $visualization->interpretation,
                 'chart_data' => $visualization->chart_data,
@@ -134,6 +136,7 @@ class DashboardController extends Controller
             'riset_id' => 'required|exists:risets,id',
             'topic_id' => 'required|exists:topics,id',
             'visualization_type_id' => 'required|exists:visualization_types,id',
+            'category' => 'required|string|in:Demografi,Ekonomi,Pola Kerja,Umum,Wilayah',
             'title' => 'required|string|max:255',
             'interpretation' => 'required|string',
             'chart_data' => 'required|array',
@@ -150,6 +153,7 @@ class DashboardController extends Controller
         $visualization->update([
             'topic_id' => $validated['topic_id'],
             'visualization_type_id' => $validated['visualization_type_id'],
+            'category' => $validated['category'],
             'title' => $validated['title'],
             'interpretation' => $validated['interpretation'],
             'chart_data' => $validated['chart_data'],
@@ -193,7 +197,7 @@ class DashboardController extends Controller
         $values = [];
 
         if (in_array($extension, ['xlsx', 'xls'])) {
-            // Parse Excel
+            
             $spreadsheet = IOFactory::load($file->getRealPath());
             $worksheet = $spreadsheet->getActiveSheet();
             
@@ -205,7 +209,7 @@ class DashboardController extends Controller
                 }
             }
         } else {
-            // Parse TXT/CSV
+            
             $content = file_get_contents($file->getRealPath());
             $numbers = preg_split('/[\s,;\t\n\r]+/', $content);
             
@@ -250,7 +254,7 @@ class DashboardController extends Controller
             $rows = $data[0];
             $headers = array_map('strtolower', array_map('trim', $rows[0]));
             
-            // Find column indices for Kelompok and Nilai
+            
             $groupIndex = $this->findColumnIndex($headers, ['kelompok', 'group', 'nama', 'kategori']);
             $valueIndex = $this->findColumnIndex($headers, ['nilai', 'value', 'data']);
             
@@ -261,7 +265,7 @@ class DashboardController extends Controller
                 ], 422);
             }
 
-            // Group data by Kelompok
+            
             $groupedData = [];
             for ($i = 1; $i < count($rows); $i++) {
                 if (!isset($rows[$i][$groupIndex]) || !isset($rows[$i][$valueIndex])) {
@@ -286,7 +290,7 @@ class DashboardController extends Controller
                 ], 422);
             }
 
-            // Calculate Tukey's statistics for each group
+            
             $boxPlotData = [];
             $outlierData = [];
             $labels = [];
@@ -313,7 +317,7 @@ class DashboardController extends Controller
                     ]
                 ];
                 
-                // Collect outliers for this group
+                
                 if (!empty($stats['outliers'])) {
                     foreach ($stats['outliers'] as $outlier) {
                         $outlierData[] = [
@@ -324,7 +328,7 @@ class DashboardController extends Controller
                 }
             }
 
-            // Build datasets array
+            
             $datasets = [
                 [
                     'type' => 'boxPlot',
@@ -332,7 +336,7 @@ class DashboardController extends Controller
                 ]
             ];
             
-            // Add outliers as scatter series if there are any
+            
             if (!empty($outlierData)) {
                 $datasets[] = [
                     'type' => 'scatter',
@@ -359,36 +363,32 @@ class DashboardController extends Controller
         }
     }
 
-    /**
-     * Calculate Tukey's Boxplot statistics
-     * Uses linear interpolation for quartiles (Excel/R method)
-     * Whiskers at 1.5 × IQR from Q1 and Q3
-     */
+    
     private function calculateTukeysBoxPlot(array $values)
     {
         sort($values);
         $n = count($values);
         
-        // Calculate quartiles using linear interpolation
+        
         $q1 = $this->calculateQuartile($values, 0.25);
         $median = $this->calculateQuartile($values, 0.5);
         $q3 = $this->calculateQuartile($values, 0.75);
         
-        // Calculate IQR
+        
         $iqr = $q3 - $q1;
         
-        // Calculate whisker bounds (Tukey's 1.5 × IQR rule)
+        
         $lowerBound = $q1 - 1.5 * $iqr;
         $upperBound = $q3 + 1.5 * $iqr;
         
-        // Find actual whiskers (min/max values within bounds)
+        
         $lowerWhisker = null;
         $upperWhisker = null;
         $outliers = [];
         
         foreach ($values as $value) {
             if ($value >= $lowerBound && $value <= $upperBound) {
-                // Value is within whisker bounds
+                
                 if ($lowerWhisker === null || $value < $lowerWhisker) {
                     $lowerWhisker = $value;
                 }
@@ -396,7 +396,7 @@ class DashboardController extends Controller
                     $upperWhisker = $value;
                 }
             } else {
-                // Value is an outlier
+                
                 $outliers[] = $value;
             }
         }
@@ -411,13 +411,7 @@ class DashboardController extends Controller
         ];
     }
 
-    /**
-     * Calculate quartile using linear interpolation (Excel/R method)
-     * 
-     * @param array $sortedValues Sorted array of values
-     * @param float $p Percentile (0.25 for Q1, 0.5 for median, 0.75 for Q3)
-     * @return float Calculated quartile value
-     */
+    
     private function calculateQuartile(array $sortedValues, float $p)
     {
         $n = count($sortedValues);
@@ -426,18 +420,16 @@ class DashboardController extends Controller
         $upperIndex = ceil($index);
         $fraction = $index - $lowerIndex;
         
-        // If index is exactly on a data point
+        
         if ($lowerIndex == $upperIndex) {
             return $sortedValues[$lowerIndex];
         }
         
-        // Linear interpolation between two data points
+        
         return $sortedValues[$lowerIndex] + $fraction * ($sortedValues[$upperIndex] - $sortedValues[$lowerIndex]);
     }
 
-    /**
-     * Find column index by searching for possible column names
-     */
+    
     private function findColumnIndex(array $headers, array $possibleNames)
     {
         foreach ($possibleNames as $name) {
@@ -535,7 +527,7 @@ class DashboardController extends Controller
 
     private function processchoroplethData($rows, $headers)
     {
-        // Load GeoJSON data
+        
         $geojsonPath = public_path('geojson/yogyakarta.geojson');
         $geojsonData = null;
         
@@ -544,11 +536,11 @@ class DashboardController extends Controller
             $geojsonData = json_decode($geojsonContent, true);
         }
 
-        // Required columns for choropleth: id, region_name/nama_daerah
+        
         $idIndex = null;
         $regionNameIndex = null;
 
-        // Find ID column
+        
         foreach (['id', 'region_id', 'area_id'] as $idCol) {
             if (in_array($idCol, $headers)) {
                 $idIndex = array_search($idCol, $headers);
@@ -556,7 +548,7 @@ class DashboardController extends Controller
             }
         }
 
-        // Find region name column
+        
         foreach (['region_name', 'nama_daerah', 'daerah', 'wilayah', 'name'] as $nameCol) {
             if (in_array($nameCol, $headers)) {
                 $regionNameIndex = array_search($nameCol, $headers);
@@ -571,7 +563,7 @@ class DashboardController extends Controller
             ], 422);
         }
 
-        // Identify variable columns (exclude id, region_name, lat, lng)
+        
         $excludeColumns = ['id', 'region_id', 'area_id', 'region_name', 'nama_daerah', 'daerah', 'wilayah', 'name', 'latitude', 'longitude', 'lat', 'lng'];
         $variableColumns = array_diff($headers, $excludeColumns);
         $variableColumns = array_filter($variableColumns, function($col) {
@@ -600,7 +592,7 @@ class DashboardController extends Controller
                         }
                     }
 
-                    // Add optional lat/lng for better mapping
+                    
                     $lat = null;
                     $lng = null;
                     if (in_array('latitude', $headers) && in_array('longitude', $headers)) {
@@ -610,7 +602,7 @@ class DashboardController extends Controller
                         $lng = isset($rows[$i][$lngIdx]) ? floatval($rows[$i][$lngIdx]) : null;
                     }
 
-                    // Find matching GeoJSON feature
+                    
                     $geoFeature = null;
                     if ($geojsonData && isset($geojsonData['features'])) {
                         foreach ($geojsonData['features'] as $feature) {
@@ -623,7 +615,7 @@ class DashboardController extends Controller
                         }
                     }
 
-                    // Flatten structure for easier frontend access
+                    
                     $regionData = [
                         'id' => $regionId,
                         'nama_daerah' => $regionName,
@@ -633,7 +625,7 @@ class DashboardController extends Controller
                         'geojson_id' => $geoFeature ? $geoFeature['properties']['id'] : null
                     ];
                     
-                    // Add all variables directly to the region data
+                    
                     foreach ($variables as $varName => $varValue) {
                         $regionData[$varName] = $varValue;
                     }
@@ -650,10 +642,10 @@ class DashboardController extends Controller
             ], 422);
         }
 
-        // Prepare preview data (first 10 rows of CSV)
+        
         $previewHeaders = $headers;
         $previewData = [];
-        for ($i = 1; $i < min(count($rows), 11); $i++) { // First 10 data rows
+        for ($i = 1; $i < min(count($rows), 11); $i++) { 
             if (isset($rows[$i])) {
                 $previewData[] = $rows[$i];
             }
@@ -676,6 +668,7 @@ class DashboardController extends Controller
             'riset_id' => 'required|exists:risets,id',
             'topic_id' => 'required|exists:topics,id',
             'visualization_type_id' => 'required|exists:visualization_types,id',
+            'category' => 'required|string|in:Demografi,Ekonomi,Pola Kerja,Umum,Wilayah',
             'title' => 'required|string|max:255',
             'interpretation' => 'required|string',
             'chart_data' => 'required|array',
@@ -684,21 +677,22 @@ class DashboardController extends Controller
 
         $this->ensureRisetAccess((int) $validated['riset_id']);
 
-        // Verify topic belongs to riset
+        
         $topic = Topic::where('id', $validated['topic_id'])
             ->where('riset_id', $validated['riset_id'])
             ->firstOrFail();
 
-        // Get visualization type
+        
         $vizType = VisualizationType::findOrFail($validated['visualization_type_id']);
 
-        // Get the next order number for this topic
+        
         $nextOrder = Visualization::where('topic_id', $validated['topic_id'])
             ->max('order') + 1;
 
         $visualization = Visualization::create([
             'topic_id' => $validated['topic_id'],
             'visualization_type_id' => $validated['visualization_type_id'],
+            'category' => $validated['category'],
             'title' => $validated['title'],
             'interpretation' => $validated['interpretation'],
             'chart_data' => $validated['chart_data'],
@@ -748,9 +742,6 @@ class DashboardController extends Controller
         }
     }
 
-    /**
-     * 🔧 TAMBAHKAN METHOD INI - Generate title for visualization
-     */
     private function generateTitle($typeName, $topicName)
     {
         return ucfirst($typeName) . ' - ' . $topicName;

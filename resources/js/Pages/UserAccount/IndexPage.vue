@@ -21,7 +21,6 @@ const props = defineProps({
 
 const page = usePage()
 
-// Extract NIM from email (assuming format: nim@stis.ac.id)
 const userNIM = computed(() => {
     if (props.user.email) {
         const emailParts = props.user.email.split('@')
@@ -29,7 +28,7 @@ const userNIM = computed(() => {
             return emailParts[0]
         }
     }
-    return '222012345' // Default NIM for demo
+    return '222012345' 
 })
 
 const profileForm = useForm({
@@ -44,14 +43,14 @@ const passwordForm = useForm({
     password_confirmation: ''
 })
 
-// Dialog states
+
 const showPasswordConfirm = ref(false)
 const showSuccessNotif = ref(false)
 const showErrorNotif = ref(false)
 const notificationMessage = ref('')
 const notificationTitle = ref('')
 
-// Watch for flash messages
+
 watch(() => page.props.flash, (flash) => {
     if (flash?.success) {
         notificationTitle.value = 'Berhasil!'
@@ -91,21 +90,21 @@ const submitPasswordForm = () => {
                 title="Profil Saya"
                 description="Kelola informasi profil dan akun Anda"/>
 
-            <!-- Basic Information Section -->
+            
             <div class="p-6 dark:bg-gray-900">
                 <div
                     class="bg-white dark:bg-gray-800 shadow-sm rounded-xl border border-gray-100 dark:border-gray-700 overflow-hidden">
                     
                     <div class="relative h-32 overflow-hidden">
-                        <!-- Batik Pattern -->
+                        
                         <div class="absolute inset-0">
                             <img src="/images/assets/pattern-batik.svg" alt="Pattern Batik" class="w-full h-full object-cover" />
                         </div>
                     </div>
 
-                    <!-- Profile Info Section -->
+                    
                     <div class="relative px-6 pb-6">
-                        <!-- Avatar -->
+                        
                         <div class="absolute -top-12 left-6">
                             <div class="w-24 h-24 bg-white dark:bg-gray-800 rounded-full border-4 border-white dark:border-gray-800 shadow-lg flex items-center justify-center">
                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-12 h-12 text-orange-500">
@@ -114,7 +113,7 @@ const submitPasswordForm = () => {
                             </div>
                         </div>
 
-                        <!-- Name and Info -->
+                        
                         <div class="pt-16 space-y-1">
                             <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100">
                                 {{ user.name }}
@@ -127,7 +126,7 @@ const submitPasswordForm = () => {
                             </p>
                         </div>
 
-                        <!-- Form Section -->
+                        
                         <div class="mt-8">
                             <h3 class="text-base font-medium text-gray-900 dark:text-gray-100 mb-6 flex items-center gap-2">
                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5 text-gray-500">
@@ -137,9 +136,9 @@ const submitPasswordForm = () => {
                             </h3>
 
                             <form class="space-y-6">
-                                <!-- Two Column Layout -->
+                                
                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                    <!-- Nama Lengkap -->
+                                    
                                     <div>
                                         <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                                             Nama Lengkap
@@ -153,7 +152,7 @@ const submitPasswordForm = () => {
                                         />
                                     </div>
 
-                                    <!-- NIM -->
+                                    
                                     <div>
                                         <label class="flex items-center gap-2 text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-4 h-4 text-gray-500">
@@ -171,7 +170,7 @@ const submitPasswordForm = () => {
                                     </div>
                                 </div>
 
-                                <!-- Email (Full Width) -->
+                                
                                 <div>
                                     <label class="flex items-center gap-2 text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-4 h-4 text-gray-500">
@@ -192,7 +191,7 @@ const submitPasswordForm = () => {
                     </div>
                 </div>
             </div>
-            <!-- Password Section -->
+            
             <div class="p-6 dark:bg-gray-900 border-t border-gray-200 dark:border-gray-700">
                 <div
                     class="bg-white dark:bg-gray-800 shadow-sm rounded-xl border border-gray-100 dark:border-gray-700 p-6">
@@ -265,7 +264,7 @@ const submitPasswordForm = () => {
             </div>
         </div>
 
-        <!-- Dialogs -->
+        
         <ConfirmDialog
             :show="showPasswordConfirm"
             message="Apakah anda yakin ingin menghapus hasil visualisasi berikut?"

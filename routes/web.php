@@ -9,61 +9,37 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\AdminSettingController;
 
-/*
-|--------------------------------------------------------------------------
-| Public Routes
-|--------------------------------------------------------------------------
-*/
+
 
 Route::get('/', [PageController::class, 'home'])->name('home');
 Route::get('/hasil-riset', [PageController::class, 'hasilRiset'])->name('hasil-riset');
 Route::get('/dokumen', [PageController::class, 'dokumen'])->name('dokumen');
 
 
-/*
-|--------------------------------------------------------------------------
-| Authenticated Routes
-|--------------------------------------------------------------------------
-*/
+
 
 Route::middleware(['auth'])->group(function () {
 
-    // User Account
     Route::prefix('user')->name('user.')->group(function () {
         Route::controller(UserAccountController::class)->group(function () {
             Route::get('/account', 'index')->name('index');
         });
     });
 
-    // Logout
     Route::post('/logout', [LogoutController::class, 'destroy'])->name('logout');
 
-    /*
-    |--------------------------------------------------------------------------
-    | Admin Routes (Super Admin & Riset User)
-    |--------------------------------------------------------------------------
-    */
+    
     Route::middleware(['role:Super Admin|Riset User'])->group(function () {
 
-        // History (accessible by both Super Admin and Riset User)
         Route::get('/admin/history', [\App\Http\Controllers\Admin\HistoryController::class, 'index'])
             ->name('admin.history');
 
-        // Dashboard (root dashboard)
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-        /*
-        |--------------------------------------------------------------------------
-        | Admin Panel
-        |--------------------------------------------------------------------------
-        */
+        
         Route::prefix('admin')->name('admin.')->group(function () {
 
-            /*
-            |--------------------------------------------------------------
-            | Dashboard Actions
-            |--------------------------------------------------------------
-            */
+            
             Route::get('/dashboard/topics', [DashboardController::class, 'getTopics'])
                 ->name('dashboard.topics');
 
@@ -88,11 +64,7 @@ Route::middleware(['auth'])->group(function () {
             Route::delete('/dashboard/{visualization}', [DashboardController::class, 'destroy'])
                 ->name('dashboard.delete');
 
-            /*
-            |--------------------------------------------------------------
-            | Data Page
-            |--------------------------------------------------------------
-            */
+            
             Route::get('/data', [DataController::class, 'index'])->name('data');
 
         });

@@ -106,7 +106,7 @@ const getDeviceIcon = device => {
             <div class="p-6 dark:bg-gray-900">
                 <div
                     class="bg-white dark:bg-gray-800 shadow-sm rounded-xl border border-gray-100 dark:border-gray-700 p-6">
-                    <!-- Active Sessions Section -->
+                    
                     <div class="space-y-6">
                         <h2
                             id="active-sessions"
@@ -114,7 +114,7 @@ const getDeviceIcon = device => {
                             Active Sessions
                         </h2>
 
-                        <!-- Security Warning -->
+                        
                         <div
                             class="bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-700 rounded-lg p-4">
                             <p
@@ -133,7 +133,7 @@ const getDeviceIcon = device => {
                             </p>
                         </div>
 
-                        <!-- Sessions Table -->
+                        
                         <div
                             v-if="formattedSessions.length > 0"
                             class="overflow-hidden border border-gray-200 rounded-lg dark:border-gray-700">
@@ -220,7 +220,7 @@ const getDeviceIcon = device => {
                             </table>
                         </div>
 
-                        <!-- Empty State -->
+                        
                         <div
                             v-else
                             class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-6 text-center">
@@ -242,7 +242,7 @@ const getDeviceIcon = device => {
                         </div>
                     </div>
 
-                    <!-- Danger Zone Section -->
+                    
                     <div class="mt-8 pt-6 border-t border-gray-200 dark:border-gray-700">
                         <div
                             class="rounded-lg border border-red-200 dark:border-red-800 p-4 sm:p-6">
@@ -251,7 +251,7 @@ const getDeviceIcon = device => {
                                 Danger Zone
                             </h3>
 
-                            <!-- Sign Out All Sessions -->
+                            
                             <div
                                 class="p-3 sm:p-4 bg-red-50 dark:bg-red-900/20 rounded-lg border border-red-200 dark:border-red-700">
                                 <h4

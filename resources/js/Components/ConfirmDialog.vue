@@ -24,11 +24,11 @@ const props = defineProps({
     },
     confirmColor: {
         type: String,
-        default: 'red' // red, blue, green
+        default: 'red' 
     },
     type: {
         type: String,
-        default: 'confirm' // confirm, delete, publish
+        default: 'confirm' 
     }
 })
 
@@ -95,7 +95,7 @@ const getButtonColor = () => {
                             'border-t-8 border-orange-500': confirmColor === 'orange'
                         }"
                     >
-                        <!-- Animated top decoration -->
+                        
                         <div class="h-2 bg-gradient-to-r from-transparent via-white/30 to-transparent animate-shimmer"></div>
                         
                         <div class="p-8">

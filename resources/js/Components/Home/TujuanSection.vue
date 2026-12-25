@@ -8,7 +8,7 @@ const content = {
     groups: [
         {
             name: 'Riset 1: Ketahanan Ekonomi',
-            theme: 'orange', // Penanda tema warna
+            theme: 'orange', 
             items: [
                 'Mengidentifikasi ketahanan ekonomi keluarga pekerja gig.',
                 'Mengkaji pekerja gig menurut status ketahanan ekonomi keluarga dan jenis pekerjaan gig.',
@@ -23,21 +23,12 @@ const content = {
                 'Mengidentifikasi faktor-faktor yang memengaruhi retensi pada pekerja gig di DI Yogyakarta.'
             ]
         },
-        // Contoh Riset 5 (Nanti tinggal uncomment/isi jika data sudah ada)
-        /*
-        {
-            name: 'Riset 5: Big Data & Machine Learning',
-            theme: 'purple',
-            items: [
-                'Membangun model prediksi...',
-                'Analisis sentimen...'
-            ]
-        }
-        */
+        
+        
     ]
 };
 
-// Assets
+
 const assets = {
     gunungan: '/images/assets/gunungan2.svg', 
     background: '/images/assets/lanskap-monjali.svg',
@@ -45,32 +36,32 @@ const assets = {
     border: '/images/assets/border23.svg' ,
 };
 
-// Palet Warna Dinamis
+
 const themeColors = {
     orange: {
-        main: '#D94313',     // Dark Orange (Text Judul)
-        accent: '#EF874B',   // Primary Orange (Bg Number)
-        bg: 'bg-orange-50',  // Background Card Halus
+        main: '#D94313',     
+        accent: '#EF874B',   
+        bg: 'bg-orange-50',  
         border: 'border-orange-200'
     },
     green: {
-        main: '#556B2F',     // Dark Olive/Sage (Text Judul)
-        accent: '#748D63',   // Sage Green (Bg Number)
+        main: '#556B2F',     
+        accent: '#748D63',   
         bg: 'bg-green-50',
         border: 'border-green-200'
     },
     purple: {
-        main: '#512DA8',     // Deep Purple
-        accent: '#6D5B97',   // Lighter Purple
+        main: '#512DA8',     
+        accent: '#6D5B97',   
         bg: 'bg-purple-50',
         border: 'border-purple-200'
     }
 };
 
-// Warna Global
+
 const globalColors = {
     bgCream: '#FFFBDF',
-    textBody: '#4A4A4A' // Abu tua warm (Lebih enak dibaca daripada merah bata)
+    textBody: '#4A4A4A' 
 };
 
 onMounted(() => {

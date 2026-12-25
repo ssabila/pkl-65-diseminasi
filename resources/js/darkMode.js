@@ -1,28 +1,28 @@
 function initializeTheme() {
-    // Force light mode only - dark mode disabled
+    
     document.documentElement.classList.remove('dark')
     localStorage.setItem('theme', 'light')
     return 'light'
 }
 
 function getCurrentThemePreference() {
-    // Always return light mode
+    
     return 'light'
 }
 
 function getEffectiveTheme() {
-    // Always return light mode
+    
     return 'light'
 }
 
 function setTheme(preference) {
-    // Force light mode only
+    
     document.documentElement.classList.remove('dark')
     localStorage.setItem('theme', 'light')
 }
 
 function setupThemeListener() {
-    // Theme listener disabled - light mode only
+    
 }
 
 function getNextTheme(current) {

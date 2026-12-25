@@ -3,7 +3,7 @@ import { onMounted } from 'vue';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
 
-// Data Tahapan Sampling (Disesuaikan dengan standar survei BPS/STIS)
+
 const steps = [
     {
         title: "Populasi Target",
@@ -39,9 +39,9 @@ const colors = {
 
 onMounted(() => {
     AOS.init({
-        duration: 700, // Kecepatan snappy
-        once: false,   // Berulang saat scroll bawah
-        mirror: true,  // Berulang saat scroll atas
+        duration: 700, 
+        once: false,   
+        mirror: true,  
         easing: 'ease-out',
     });
 });
@@ -135,7 +135,7 @@ onMounted(() => {
     font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
-/* Transisi lembut untuk group hover */
+
 .group {
     backface-visibility: hidden;
 }

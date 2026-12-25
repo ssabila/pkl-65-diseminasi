@@ -19,46 +19,46 @@ const submit = () => {
 <template>
     <Head title="Lupa Password" />
 
-    <!-- BACKGROUND WITH COLORFUL FLOWERS (same as Login) -->
+    
     <div class="min-h-screen bg-[#FFFBDF] flex items-center justify-center py-6 relative overflow-hidden">
       
-      <!-- Floating Colorful Flowers Background (same as Login) -->
+      
       <div class="absolute inset-0 pointer-events-none overflow-hidden">
-        <!-- Bunga besar - sudut kiri atas -->
+        
         <img src="/images/assets/bunga2.png" class="absolute -top-8 -left-8 w-40 opacity-70 animate-spin-slow" style="filter: hue-rotate(0deg);" alt="" />
         
-        <!-- Bunga kanan atas - warna oranye -->
+        
         <img src="/images/assets/bunga2.png" class="absolute top-[5%] right-[5%] w-32 opacity-60 animate-float" style="filter: hue-rotate(25deg) saturate(1.2);" alt="" />
         
-        <!-- Bunga kecil kanan tengah - warna oranye terang -->
+        
         <img src="/images/assets/bunga2.png" class="absolute top-[35%] right-[3%] w-24 opacity-65 animate-spin-reverse" style="filter: hue-rotate(20deg) saturate(1.3);" alt="" />
         
-        <!-- Bunga tengah atas -->
+        
         <img src="/images/assets/bunga2.png" class="absolute top-[8%] left-[30%] w-20 opacity-45 animate-float" style="filter: hue-rotate(0deg);" alt="" />
         
-        <!-- Bunga besar kiri bawah - warna kuning -->
+        
         <img src="/images/assets/bunga2.png" class="absolute bottom-[10%] -left-6 w-36 opacity-60 animate-spin-slow" style="filter: hue-rotate(40deg) saturate(1.2);" alt="" />
         
-        <!-- Bunga kanan bawah - warna coral -->
+        
         <img src="/images/assets/bunga2.png" class="absolute -bottom-10 right-[15%] w-44 opacity-55 animate-float-delay" style="filter: hue-rotate(10deg);" alt="" />
         
-        <!-- Bunga kecil bawah tengah -->
+        
         <img src="/images/assets/bunga2.png" class="absolute bottom-[5%] left-[40%] w-16 opacity-50 animate-spin-reverse" style="filter: hue-rotate(35deg) saturate(1.1);" alt="" />
         
-        <!-- Bunga tambahan -->
+        
         <img src="/images/assets/bunga2.png" class="absolute top-[55%] left-[8%] w-18 opacity-40 animate-float" style="filter: hue-rotate(15deg);" alt="" />
       </div>
       
-      <!-- WRAPPER KONTEN -->
+      
       <div class="relative z-10 w-full max-w-4xl mx-4">
         
-        <!-- CARD (same layout as Login) -->
+        
         <div class="flex flex-col md:flex-row bg-white rounded-2xl shadow-xl overflow-hidden">
 
-          <!-- LEFT SECTION - MASCOT (same as Login) -->
+          
           <div class="md:w-[55%] bg-[#FCDA7B] flex flex-col items-center justify-center p-8 relative overflow-hidden">
 
-            <!-- BATIK DALAM CARD -->
+            
             <div class="absolute inset-0 bg-[url('/images/assets/pattern-batik.svg')] bg-no-repeat bg-center bg-[length:200%] opacity-20"></div>
 
             <div class="relative z-10 text-center">
@@ -71,7 +71,7 @@ const submit = () => {
                 Politeknik Statistika STIS<br />D.I. Yogyakarta
               </p>
 
-              <!-- Mascot dengan animasi naik turun -->
+              
               <img
                 src="/images/assets/mascot-pkl.svg"
                 class="w-52 mx-auto drop-shadow-lg animate-bounce-gentle"
@@ -80,7 +80,7 @@ const submit = () => {
             </div>
           </div>
 
-          <!-- RIGHT SECTION - FORM LUPA PASSWORD -->
+          
           <div class="md:w-[45%] p-8 flex flex-col justify-center">
             <h1 class="text-xl font-bold text-red-600 mb-2 text-center">
               Lupa Password
@@ -98,7 +98,7 @@ const submit = () => {
                 {{ form.errors.email }}
               </div>
 
-              <!-- EMAIL -->
+              
               <div class="mb-5">
                 <label class="block text-sm font-semibold text-gray-700 mb-1">
                   Email
@@ -112,7 +112,7 @@ const submit = () => {
                 />
               </div>
 
-              <!-- BUTTON -->
+              
               <button
                 type="submit"
                 :disabled="form.processing"

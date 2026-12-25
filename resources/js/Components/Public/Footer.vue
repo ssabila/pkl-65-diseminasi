@@ -3,14 +3,14 @@ import { onMounted } from 'vue';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
 
-// Data untuk Navigasi
+
 const navLinks = [
     { label: 'Beranda', href: '/' },
     { label: 'Hasil Riset', href: '/hasil-riset' }, 
     { label: 'Login', href: '/login' }
 ];
 
-// Data Kontak
+
 const contacts = [
     { 
         icon: 'map', 
@@ -29,7 +29,7 @@ const contacts = [
     }
 ];
 
-// Data Media Sosial
+
 const socialMedia = [
     { label: 'Instagram', icon: 'instagram', url: '#' },
     { label: 'YouTube', icon: 'youtube', url: '#' },
@@ -43,9 +43,9 @@ const assets = {
 
 onMounted(() => {
     AOS.init({
-        duration: 700, // Kecepatan transisi snappy
-        once: false,   // Berulang saat scroll bawah
-        mirror: true,  // Berulang saat scroll atas
+        duration: 700, 
+        once: false,   
+        mirror: true,  
         easing: 'ease-out',
     });
 });

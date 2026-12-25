@@ -3,7 +3,7 @@ import { onMounted } from 'vue';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
 
-// KONTEN CAKUPAN PENELITIAN
+
 const cakupanItems = [
     {
         no: '01',
@@ -26,7 +26,7 @@ const assets = {
     bungaCakupan: '/images/assets/bunga-cakupan.svg'
 };
 
-// PALET WARNA (Dipakai untuk Background Section & Teks Statis)
+
 const colors = {
     bgCream: '#FFFBDF',
     darkOrange: '#D94313',     

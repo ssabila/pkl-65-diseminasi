@@ -1,7 +1,7 @@
 <template>
   <footer class="footer-section">
     <div class="footer-container">
-      <!-- Left Column - Logo & Description -->
+      
       <div class="footer-column footer-left">
         <div class="logo-section">
           <img src="/images/assets/bunga1.png" alt="Logo PKL 65" class="footer-logo" />
@@ -15,7 +15,7 @@
         </p>
       </div>
 
-      <!-- Middle Column - Navigation -->
+      
       <div class="footer-column footer-nav">
         <h4 class="footer-heading">Navigasi</h4>
         <ul class="nav-links">
@@ -25,7 +25,7 @@
         </ul>
       </div>
 
-      <!-- Right Column - Contact -->
+      
       <div class="footer-column footer-contact">
         <h4 class="footer-heading">Kontak</h4>
         <div class="contact-info">
@@ -61,7 +61,7 @@
       </div>
     </div>
 
-    <!-- Bottom Section - Copyright & Social Media -->
+    
     <div class="footer-bottom">
       <p class="copyright">© 2025 Politeknik Statistika STIS. All rights reserved.</p>
       <div class="social-media">
@@ -120,7 +120,7 @@ export default {
   margin-bottom: 50px;
 }
 
-/* Left Column */
+
 .footer-left {
   display: flex;
   flex-direction: column;
@@ -170,7 +170,7 @@ export default {
   margin: 0;
 }
 
-/* Middle Column - Navigation */
+
 .footer-nav {
   display: flex;
   flex-direction: column;
@@ -205,7 +205,7 @@ export default {
   color: #D97757;
 }
 
-/* Right Column - Contact */
+
 .footer-contact {
   display: flex;
   flex-direction: column;
@@ -255,7 +255,7 @@ export default {
   color: #D97757;
 }
 
-/* Bottom Section */
+
 .footer-bottom {
   display: flex;
   justify-content: space-between;
@@ -291,7 +291,7 @@ export default {
   background-color: rgba(217, 119, 87, 0.1);
 }
 
-/* Responsive */
+
 @media (max-width: 1024px) {
   .footer-section {
     padding: 50px 80px 30px;

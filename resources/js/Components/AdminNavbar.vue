@@ -26,14 +26,14 @@ onUnmounted(() => {
     <nav class="bg-pkl-base-orange border-b border-orange-400 shadow-sm sticky top-0 z-40">
         <div class="max-w-full mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-end items-center h-16">
-                <!-- Right side - Profile Dropdown -->
+                
                 <div class="flex items-center">
                     <div class="relative relative-profile">
                         <button
                             @click="showDropdown = !showDropdown"
                             class="flex items-center gap-2 px-4 py-2 rounded-lg hover:bg-orange-500/50 transition-colors"
                         >
-                            <!-- User Icon -->
+                            
                             <div class="w-8 h-8 bg-white rounded-full flex items-center justify-center">
                                 <svg class="w-5 h-5 text-pkl-base-orange" fill="currentColor" viewBox="0 0 20 20">
                                     <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd" />
@@ -53,12 +53,12 @@ onUnmounted(() => {
                             </svg>
                         </button>
 
-                        <!-- Dropdown Menu -->
+                        
                         <div
                             v-if="showDropdown"
                             class="absolute right-0 mt-2 w-56 bg-white rounded-lg shadow-xl border border-gray-100 py-2 z-50"
                         >
-                            <!-- Edit Profile -->
+                            
                             <Link
                                 :href="route('user.index')"
                                 class="flex items-center gap-3 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-orange-50 hover:text-[#EF874B] transition-colors"
@@ -72,7 +72,7 @@ onUnmounted(() => {
 
                             <hr class="my-2 border-gray-100">
 
-                            <!-- Logout -->
+                            
                             <Link
                                 :href="route('logout')"
                                 method="post"

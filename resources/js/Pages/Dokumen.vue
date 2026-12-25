@@ -3,21 +3,21 @@ import { Head } from '@inertiajs/vue3';
 import Sidebar from '@/Components/Sidebar.vue';
 import { ref, computed } from 'vue';
 
-// Define Props
+
 const props = defineProps({
     documentCategories: { type: Array, default: () => [] },
     risetTopics: { type: Array, default: () => [] }, 
 });
 
-// State untuk kategori yang sedang aktif (default: kategori pertama)
+
 const activeCategoryId = ref(props.documentCategories.length > 0 ? props.documentCategories[0].id : null);
 
-// Data kategori yang sedang dipilih
+
 const activeCategory = computed(() => {
     return props.documentCategories.find(cat => cat.id === activeCategoryId.value) || null;
 });
 
-// Fungsi untuk pindah tab
+
 const setTab = (id) => {
     activeCategoryId.value = id;
 };
@@ -149,7 +149,7 @@ const setTab = (id) => {
     to { opacity: 1; transform: translateY(0); }
 }
 
-/* Sembunyikan scrollbar pada navigasi tab mobile */
+
 .overflow-x-auto {
     scrollbar-width: none;
     -ms-overflow-style: none;

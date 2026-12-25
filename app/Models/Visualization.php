@@ -11,7 +11,7 @@ class Visualization extends Model
     use HasFactory, SoftDeletes;
 
     protected $fillable = [
-        'topic_id', 'visualization_type_id', 'title', 'chart_data',
+        'topic_id', 'visualization_type_id', 'category', 'title', 'chart_data',
         'chart_options', 'interpretation', 'data_source', 'order', 'is_published'
     ];
 

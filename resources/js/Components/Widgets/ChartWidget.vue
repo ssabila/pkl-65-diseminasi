@@ -1,21 +1,4 @@
-<!--
-  ChartWidget - Displays a sparkline chart with trend indicators
 
-  Features:
-  - Dynamic SVG line chart generated from data array
-  - Auto-scales data to fit container
-  - Shows percentage change with up/down indicator
-  - Gradient fill area below line
-  - Supports multiple color themes
-
-  Usage:
-  <ChartWidget
-    title="Revenue"
-    value="$45,231"
-    :change="12.5"
-    :data="[30, 40, 35, 50, 70]"
-    color="emerald" />
--->
 <script setup>
 import { computed } from 'vue'
 
@@ -89,7 +72,7 @@ const isPositiveChange = computed(() => props.change > 0)
 
 <template>
     <div class="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-4 sm:p-6">
-        <!-- Header -->
+        
         <div class="mb-3 sm:mb-4">
             <h3 class="text-xs sm:text-sm font-medium text-gray-600 dark:text-gray-400 mb-2">
                 {{ title }}
@@ -115,7 +98,7 @@ const isPositiveChange = computed(() => props.change > 0)
             </div>
         </div>
 
-        <!-- Chart -->
+        
         <div class="relative h-12 sm:h-16">
             <svg viewBox="0 0 100 60" class="w-full h-full" preserveAspectRatio="none">
                 <defs>
@@ -124,11 +107,11 @@ const isPositiveChange = computed(() => props.change > 0)
                         <stop offset="100%" :stop-color="gradientColors[color].to" stop-opacity="0.05" />
                     </linearGradient>
                 </defs>
-                <!-- Fill area -->
+                
                 <path
                     :d="`${pathData} L 100,60 L 0,60 Z`"
                     :fill="`url(#${gradientId})`" />
-                <!-- Line -->
+                
                 <path
                     :d="pathData"
                     fill="none"

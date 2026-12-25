@@ -11,12 +11,10 @@ use Illuminate\Support\Facades\DB;
 
 class RisetVisualizationSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
+    
     public function run(): void
     {
-        // Get visualization type IDs
+        
         $chartTypes = [
             'bar' => DB::table('visualization_types')->where('type_code', 'bar-chart')->value('id'),
             'pie' => DB::table('visualization_types')->where('type_code', 'pie-chart')->value('id'),
@@ -29,9 +27,9 @@ class RisetVisualizationSeeder extends Seeder
             'population-pyramid' => DB::table('visualization_types')->where('type_code', 'population-pyramid')->value('id'),
         ];
 
-        // ========================================
-        // RISET I: EKONOMI
-        // ========================================
+        
+        
+        
         $riset1 = Riset::create([
             'name' => 'RISET I: EKONOMI',
             'slug' => 'riset-i-ekonomi',
@@ -39,7 +37,7 @@ class RisetVisualizationSeeder extends Seeder
             'is_published' => true
         ]);
 
-        // Topic 1.1: Potensi Sektor UMKM
+        
         $topic1_1 = Topic::create([
             'riset_id' => $riset1->id,
             'name' => 'Potensi Sektor UMKM',
@@ -88,7 +86,7 @@ class RisetVisualizationSeeder extends Seeder
             'is_published' => true
         ]);
 
-        // Topic 1.2: Pendapatan Daerah
+        
         $topic1_2 = Topic::create([
             'riset_id' => $riset1->id,
             'name' => 'Pendapatan Asli Daerah (PAD)',
@@ -147,7 +145,7 @@ class RisetVisualizationSeeder extends Seeder
             'is_published' => true
         ]);
 
-        // Topic 1.3: Pariwisata
+        
         $topic1_3 = Topic::create([
             'riset_id' => $riset1->id,
             'name' => 'Sektor Pariwisata',
@@ -199,9 +197,9 @@ class RisetVisualizationSeeder extends Seeder
             'is_published' => true
         ]);
 
-        // ========================================
-        // RISET II: KEPENDUDUKAN
-        // ========================================
+        
+        
+        
         $riset2 = Riset::create([
             'name' => 'RISET II: KEPENDUDUKAN',
             'slug' => 'riset-ii-kependudukan',
@@ -209,7 +207,7 @@ class RisetVisualizationSeeder extends Seeder
             'is_published' => true
         ]);
 
-        // Topic 2.1: Struktur Umur
+        
         $topic2_1 = Topic::create([
             'riset_id' => $riset2->id,
             'name' => 'Struktur Umur Penduduk',
@@ -264,7 +262,7 @@ class RisetVisualizationSeeder extends Seeder
             'is_published' => true
         ]);
 
-        // Topic 2.2: Tren Kelahiran & Kematian
+        
         $topic2_2 = Topic::create([
             'riset_id' => $riset2->id,
             'name' => 'Tren Kelahiran dan Kematian',
@@ -322,7 +320,7 @@ class RisetVisualizationSeeder extends Seeder
             'is_published' => true
         ]);
 
-        // Topic 2.3: Migrasi Penduduk
+        
         $topic2_3 = Topic::create([
             'riset_id' => $riset2->id,
             'name' => 'Pola Migrasi Penduduk',
@@ -361,9 +359,9 @@ class RisetVisualizationSeeder extends Seeder
             'is_published' => true
         ]);
 
-        // ========================================
-        // RISET V: BIG DATA
-        // ========================================
+        
+        
+        
         $riset5 = Riset::create([
             'name' => 'RISET V: BIG DATA',
             'slug' => 'riset-v-big-data',
@@ -371,7 +369,7 @@ class RisetVisualizationSeeder extends Seeder
             'is_published' => true
         ]);
 
-        // Topic 5.1: Literasi Digital & Adopsi Teknologi
+        
         $topic5_1 = Topic::create([
             'riset_id' => $riset5->id,
             'name' => 'Literasi Digital & Adopsi Teknologi',
@@ -427,7 +425,7 @@ class RisetVisualizationSeeder extends Seeder
             'is_published' => true
         ]);
 
-        // Topic 5.2: Keamanan & Privacy Data
+        
         $topic5_2 = Topic::create([
             'riset_id' => $riset5->id,
             'name' => 'Keamanan & Privasi Data Digital',
@@ -479,7 +477,7 @@ class RisetVisualizationSeeder extends Seeder
             'is_published' => true
         ]);
 
-        // Topic 5.3: Dampak Sosial Teknologi Digital
+        
         $topic5_3 = Topic::create([
             'riset_id' => $riset5->id,
             'name' => 'Dampak Sosial & Psikologis Teknologi',
@@ -536,6 +534,6 @@ class RisetVisualizationSeeder extends Seeder
             'is_published' => true
         ]);
 
-        $this->command->info('✓ Riset Visualization seeded successfully');
+        $this->command->info('Riset Visualization seeded successfully');
     }
 }

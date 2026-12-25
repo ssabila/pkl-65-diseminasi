@@ -15,7 +15,7 @@ beforeEach(function () {
     $this->adminUser->givePermissionTo('manage-users');
 
     $this->viewOnlyUser = User::factory()->create();
-    // Create a view-only permission for testing restricted access
+    
     Permission::firstOrCreate(['name' => 'view-users']);
     $this->viewOnlyUser->givePermissionTo('view-users');
 

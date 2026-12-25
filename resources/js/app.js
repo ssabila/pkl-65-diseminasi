@@ -62,7 +62,6 @@ createInertiaApp({
             delay: 50, 
         })
 
-        // Tambahkan ini agar saat pindah page via Inertia, animasi di-refresh
         router.on('navigate', () => {
             setTimeout(() => {
                 AOS.refresh();

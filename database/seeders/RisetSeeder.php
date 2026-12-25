@@ -8,9 +8,7 @@ use App\Models\Riset;
 
 class RisetSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
+    
     public function run(): void
     {
         $risets = [
@@ -53,6 +51,6 @@ class RisetSeeder extends Seeder
             );
         }
 
-        $this->command->info('✓ Risets seeded successfully');
+        $this->command->info('Risets seeded successfully');
     }
 }

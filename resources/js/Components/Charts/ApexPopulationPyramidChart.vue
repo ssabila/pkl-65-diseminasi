@@ -11,7 +11,7 @@ const props = defineProps({
 
 const chartRef = ref(null);
 
-// Transform data for pyramid (left side negative, right side positive)
+
 const series = computed(() => {
     if (!props.chartData.datasets || props.chartData.datasets.length < 2) {
         return [];

@@ -131,7 +131,7 @@ test('user cannot authenticate with expired link signature', function() {
     $user = User::factory()->create();
     Cache::put("magic_link:{$token}", $user->id, now()->addMinutes(10));
     
-    // Create URL with expired signature (time in the past)
+    
     $url = URL::temporarySignedRoute(
         'magic.login.authenticate',
         now()->subMinutes(5),

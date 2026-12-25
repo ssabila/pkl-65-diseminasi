@@ -29,7 +29,7 @@ class PageController extends Controller
 
         $topicId = $request->query('topic_id');
 
-        // Auto redirect ke topik pertama
+        
         if (!$topicId && $risetTopics->isNotEmpty()) {
             $firstRiset = $risetTopics->first();
             if ($firstRiset->topics->isNotEmpty()) {
@@ -65,12 +65,10 @@ class PageController extends Controller
 
     public function dokumen(Request $request): Response
     {
-        // 1. AMBIL DATA UNTUK SIDEBAR (WAJIB)
         $risetTopics = Riset::with(['topics' => function($query) {
             $query->where('is_published', true)->orderBy('order');
         }])->where('is_published', true)->get();
 
-        // 2. AMBIL DOKUMEN
         $allDocs = Document::orderBy('created_at', 'desc')->get();
         
         $categories = $allDocs->groupBy('category')->map(function ($items, $name) {
@@ -82,7 +80,7 @@ class PageController extends Controller
         })->values();
 
         return Inertia::render('Dokumen', [
-            'risetTopics' => $risetTopics, // Pastikan ini dikirim!
+            'risetTopics' => $risetTopics,
             'documentCategories' => $categories,
             'selectedDocumentId' => $request->query('document_id'),
         ]);
