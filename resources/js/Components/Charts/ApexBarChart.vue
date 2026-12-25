@@ -15,7 +15,7 @@ const chartOptions = computed(() => ({
     chart: {
         id: 'bar-chart',
         fontFamily: 'TT Bells, sans-serif',
-        toolbar: { show: false }, // Hamburger OFF
+        toolbar: { show: false }, 
         foreColor: '#1e293b', 
         zoom: { enabled: false }
     },
@@ -76,7 +76,7 @@ const chartOptions = computed(() => ({
 
 const series = computed(() => props.chartData.datasets || []);
 
-// Fungsi Download
+
 const downloadChart = () => {
     if (chartRef.value) {
         chartRef.value.chart.dataURI().then(({ imgURI }) => {

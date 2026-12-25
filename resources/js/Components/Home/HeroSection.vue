@@ -142,22 +142,22 @@ const colors = {
     font-family: 'Georgia', 'Times New Roman', Times, serif;
 }
 
-/* 1. Animasi Floating (Melayang Naik Turun) */
+
 @keyframes float {
     0%, 100% {
-        transform: translateY(0) scale(1.3); /* Scale disesuaikan dengan class Tailwind kamu */
+        transform: translateY(0) scale(1.3); 
     }
     50% {
-        transform: translateY(-20px) scale(1.3); /* Naik 20px */
+        transform: translateY(-20px) scale(1.3); 
     }
 }
 
-/* Override class tailwind khusus untuk animasi ini agar scale tetap terjaga */
+
 .animate-float {
     animation: float 6s ease-in-out infinite;
 }
 
-/* Jika di layar besar scale beda (lg:scale-[1.2]), kita buat media query khusus */
+
 @media (min-width: 1024px) {
     @keyframes floatDesktop {
         0%, 100% { transform: translateY(15px) translateX(30px) scale(1.2); } 
@@ -168,7 +168,7 @@ const colors = {
     }
 }
 
-/* 2. Animasi Background Pattern (Geser Miring) */
+
 @keyframes panPattern {
     0% { background-position: 0% 0%; }
     100% { background-position: 100% 100%; }

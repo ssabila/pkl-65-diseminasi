@@ -2,17 +2,17 @@
 import { Link, usePage } from '@inertiajs/vue3';
 import { computed, ref, onMounted, onUnmounted } from 'vue';
 
-// Dapatkan URL halaman saat ini dari Inertia
+
 const page = usePage();
 const currentUrl = computed(() => page.url);
 
-// State untuk dropdown profile & mobile menu
+
 const showDropdown = ref(false);
 const isMobileMenuOpen = ref(false); 
 const user = computed(() => page.props.auth?.user);
 const isLoggedIn = computed(() => !!user.value);
 
-// Fungsi helper untuk mengecek link aktif
+
 const isActive = (url) => {
   if (url === '/' && currentUrl.value !== '/') {
     return false;
@@ -20,7 +20,7 @@ const isActive = (url) => {
   return currentUrl.value.startsWith(url);
 };
 
-// Fungsi untuk menutup dropdown ketika klik di luar
+
 const handleClickOutside = (event) => {
   const dropdown = event.target.closest('.relative-profile');
   if (!dropdown && showDropdown.value) {

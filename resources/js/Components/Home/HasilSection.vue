@@ -52,9 +52,9 @@ const colors = {
 
 onMounted(() => {
     AOS.init({
-        duration: 700, // Kecepatan transisi snappy (700ms)
-        once: false,   // Berulang saat scroll bawah
-        mirror: true,  // Berulang saat scroll atas
+        duration: 700, 
+        once: false,   
+        mirror: true,  
         easing: 'ease-out',
     });
 });
@@ -133,7 +133,7 @@ onMounted(() => {
                     
                     <div data-aos="fade-right" data-aos-delay="300">
                         <div class="flex items-center gap-3 mb-6">
-                            <span class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center text-white font-bold">✓</span>
+                            <span class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center text-white font-bold"></span>
                             <h3 class="text-xl lg:text-2xl font-bold text-white font-headline">Temuan Kunci</h3>
                         </div>
                         <ul class="space-y-4">
@@ -147,7 +147,7 @@ onMounted(() => {
 
                     <div data-aos="fade-left" data-aos-delay="500">
                         <div class="flex items-center gap-3 mb-6">
-                            <span class="w-8 h-8 rounded-full bg-[#FFFBDF]/20 flex items-center justify-center text-[#FFFBDF] font-bold">✦</span>
+                            <span class="w-8 h-8 rounded-full bg-[#FFFBDF]/20 flex items-center justify-center text-[#FFFBDF] font-bold"></span>
                             <h3 class="text-xl lg:text-2xl font-bold text-[#FFFBDF] font-headline">Rekomendasi Kebijakan</h3>
                         </div>
                         <ul class="space-y-4">
@@ -174,7 +174,7 @@ onMounted(() => {
     font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
-/* Animasi Denyut Halus untuk Gunungan */
+
 @keyframes pulseSlow {
     0%, 100% { transform: scale(1) translateY(0); opacity: 1; }
     50% { transform: scale(1.05) translateY(-8px); opacity: 0.95; }
@@ -183,7 +183,7 @@ onMounted(() => {
     animation: pulseSlow 4s ease-in-out infinite;
 }
 
-/* Memastikan pergerakan hover lancar */
+
 .group {
     backface-visibility: hidden;
 }

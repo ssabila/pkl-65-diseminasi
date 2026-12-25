@@ -44,11 +44,11 @@ const chartOptions = computed(() => ({
 }));
 
 const series = computed(() => {
-    // Jika datasets adalah array dengan objek berisi data
+    
     if (Array.isArray(props.chartData.datasets) && props.chartData.datasets[0]?.data) {
         return props.chartData.datasets;
     }
-    // Jika datasets langsung array nilai (fallback)
+    
     if (Array.isArray(props.chartData.datasets)) {
         return [{ name: 'Nilai', data: props.chartData.datasets }];
     }

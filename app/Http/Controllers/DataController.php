@@ -10,7 +10,7 @@ use Inertia\Inertia;
 class DataController extends Controller
 
 {
-    // Untuk route /admin/data - Menampilkan FORM INPUT
+    
     public function index()
     {
         $risetsQuery = Riset::query()

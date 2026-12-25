@@ -50,9 +50,18 @@ const props = defineProps({
 
 const isEditing = computed(() => !!props.editingVisualization)
 
+const subSubTopicOptions = [
+    'Demografi',
+    'Ekonomi',
+    'Pola Kerja',
+    'Umum',
+    'Wilayah'
+].map(category => ({ value: category, label: category }))
+
 const form = useForm({
     riset_id: null,
     topic_id: null,
+    category: '',
     visualization_type_id: null,
     title: '',
     interpretation: '',
@@ -65,12 +74,12 @@ const topics = ref([])
 const loadingTopics = ref(false)
 const showPreview = ref(false)
 const chartCategories = ref([])
-const multiSeriesData = ref([]) // For stacked/grouped bar charts
-const boxPlotData = ref([]) // For box plot
-const vennSets = ref([]) // For venn diagram sets
-const vennOverlaps = ref([]) // For venn diagram overlaps
-const heatmapRows = ref([]) // For heatmap matrix
-const populationPyramidData = ref([]) // For population pyramid
+const multiSeriesData = ref([]) 
+const boxPlotData = ref([]) 
+const vennSets = ref([]) 
+const vennOverlaps = ref([]) 
+const heatmapRows = ref([]) 
+const populationPyramidData = ref([]) 
 const mapFile = ref(null)
 const mapData = ref([])
 const choroplethData = ref([])
@@ -80,27 +89,27 @@ const selectedVariable = ref('')
 const csvPreviewData = ref([])
 const csvHeaders = ref([])
 const uploadingMap = ref(false)
-// Grouped Stacked Bar Chart data structure
-const groupedStackedData = ref([]) // { groupName: '', subgroups: [{ subgroupName: '', stacks: [{ stackName: '', value: '' }] }] }
-// Histogram data (raw numeric values)
+
+const groupedStackedData = ref([]) 
+
 const histogramRawData = ref('')
-const histogramBinSize = ref('') // User input range/bin size
-const histogramAutoCalculate = ref(false) // Auto calculate optimal bin size
+const histogramBinSize = ref('') 
+const histogramAutoCalculate = ref(false) 
 const histogramFile = ref(null)
 const histogramFileInput = ref(null)
-// Box Plot file upload
+
 const boxPlotFile = ref(null)
 const boxPlotFileInput = ref(null)
-const boxPlotPreviewData = ref(null) // Separate ref for preview to bypass form reactivity
+const boxPlotPreviewData = ref(null) 
 const selectedVisualizationType = ref(null)
 const chartOptions = ref({})
 const chartSeries = ref([])
 const mapInstance = ref(null)
-const chartKey = ref(0) // Force chart re-render
-const variableInterpretations = ref({}) // Store interpretations per variable
-const searchQuery = ref('') // Search query for filtering visualizations
+const chartKey = ref(0) 
+const variableInterpretations = ref({}) 
+const searchQuery = ref('') 
 
-// Filtered visualization types based on search query
+
 const filteredVisualizationTypes = computed(() => {
     const allowedTypes = props.visualizationTypes.filter(vt => 
         ALLOWED_TYPE_CODES.includes(vt.type_code)
@@ -117,7 +126,7 @@ const filteredVisualizationTypes = computed(() => {
     )
 })
 
-// Dialog states
+
 const showSuccessNotif = ref(false)
 const showErrorNotif = ref(false)
 const notificationMessage = ref('')
@@ -163,7 +172,7 @@ watch(() => form.riset_id, async (newRisetId) => {
     }
 })
 
-// Watch for selectedVariable changes to update map
+
 watch(() => selectedVariable.value, (newVariable) => {
     if (isChoropleth.value && showPreview.value && newVariable) {
         nextTick(() => {
@@ -172,17 +181,17 @@ watch(() => selectedVariable.value, (newVariable) => {
     }
 })
 
-// Watch vennSets to automatically generate overlap combinations
+
 watch(() => vennSets.value.map(s => s.name).filter(Boolean), (setNames) => {
     if (setNames.length < 2 || !isVennDiagram.value) {
         vennOverlaps.value = []
         return
     }
 
-    // Generate all possible overlap combinations
+    
     const newOverlaps = []
     
-    // Pairwise overlaps (2 sets)
+    
     for (let i = 0; i < setNames.length; i++) {
         for (let j = i + 1; j < setNames.length; j++) {
             newOverlaps.push({
@@ -192,7 +201,7 @@ watch(() => vennSets.value.map(s => s.name).filter(Boolean), (setNames) => {
         }
     }
     
-    // Three-way overlap (all 3 sets) if we have 3 sets
+    
     if (setNames.length === 3) {
         newOverlaps.push({
             sets: [setNames[0], setNames[1], setNames[2]],
@@ -200,7 +209,7 @@ watch(() => vennSets.value.map(s => s.name).filter(Boolean), (setNames) => {
         })
     }
     
-    // Preserve existing overlap values where possible
+    
     newOverlaps.forEach(newOverlap => {
         const existing = vennOverlaps.value.find(existing => 
             existing.sets.length === newOverlap.sets.length &&
@@ -251,9 +260,9 @@ watch(() => form.visualization_type_id, (newTypeId) => {
     histogramAutoCalculate.value = false
     histogramFile.value = null
     
-    // Initialize with one empty row for charts that need category/value input
+    
     const simpleChartTypes = ['bar-chart', 'pie-chart', 'donut-chart', 'line-chart', 'area-chart']
-    // Multi-series charts (stacked, grouped, etc)
+    
     const multiSeriesChartTypes = ['stacked-bar-chart', 'horizontal-stacked-bar-chart', 'grouped-bar-chart', '100-stacked-bar-chart']
     const matrixChartTypes = ['heatmap-matrix']
     
@@ -264,7 +273,7 @@ watch(() => form.visualization_type_id, (newTypeId) => {
     } else if (newTypeId && selectedVisualizationType.value === 'grouped-stacked-bar-chart') {
         addGroupedStackedGroup()
     } else if (newTypeId && selectedVisualizationType.value === 'histogram') {
-        // Histogram doesn't need initialization - uses raw data input
+        
     } else if (newTypeId && selectedVisualizationType.value === 'box-plot') {
         addBoxPlotGroup()
     } else if (newTypeId && selectedVisualizationType.value === 'heatmap-matrix') {
@@ -295,26 +304,26 @@ const topicOptions = computed(() => {
 })
 
 const ALLOWED_TYPE_CODES = [
-    'bar-chart',                     // Bar Chart (simple bar chart from DB)
-    'stacked-bar-chart',             // Stacked Bar Chart (vertical stacked from DB)
-    'horizontal-stacked-bar-chart',  // Horizontal Stacked Bar Chart (NEW)
-    'grouped-bar-chart',             // Grouped Bar Chart
-    '100-stacked-bar-chart',         // 100% Stacked Bar Chart
-    'histogram',                     // Histogram
-    'pie-chart',                     // Pie Chart
-    'donut-chart',                   // Donut Chart
-    'line-chart',                    // Line Chart
-    'area-chart',                    // Area Chart
-    'box-plot',                      // Box Plot
-    'population-pyramid',            // Population Pyramid
-    'grouped-stacked-bar-chart',     // Grouped Stacked Bar Chart
-    'heatmap-matrix',                // Heatmap Matrix
-    'density-plot',                  // Density Plot
-    'peta',                          // Peta Heatmap
-    'choropleth'                     // Peta Choropleth
+    'bar-chart',
+    'stacked-bar-chart',
+    'horizontal-stacked-bar-chart',
+    'grouped-bar-chart',
+    '100-stacked-bar-chart',
+    'histogram',
+    'pie-chart',
+    'donut-chart',
+    'line-chart',
+    'area-chart',                    
+    'box-plot',                      
+    'population-pyramid',            
+    'grouped-stacked-bar-chart',     
+    'heatmap-matrix',                
+    'density-plot',                  
+    'peta',                          
+    'choropleth'                     
 ]
 
-// Fungsi untuk mengubah nama tampilan berdasarkan type_code
+
 const getDisplayName = (typeCode, defaultName) => {
     const nameMap = {
         'bar-chart': 'Bar Chart',
@@ -324,28 +333,28 @@ const getDisplayName = (typeCode, defaultName) => {
     return nameMap[typeCode] || defaultName
 }
 
-// Fungsi untuk mendapatkan thumbnail image berdasarkan type_code
+
 const getThumbnailImage = (typeCode) => {
     const thumbnailMap = {
-        'bar-chart': 'chart_1.jpg',                    // Bar Chart
-        'stacked-bar-chart': 'chart_2.jpg',            // Stacked Bar Chart (Vertical)
-        'horizontal-stacked-bar-chart': 'chart_19.png',// Horizontal Stacked Bar Chart
-        'grouped-bar-chart': 'chart_3.jpg',            // Grouped Bar Chart
-        '100-stacked-bar-chart': 'chart_4.jpg',        // 100% Stacked Bar Chart
-        'histogram': 'chart_6.jpg',                    // Histogram
-        'pie-chart': 'chart_7.jpg',                    // Pie Chart
-        'donut-chart': 'chart_8.jpg',                  // Donut Chart
-        'line-chart': 'chart_9.jpg',                   // Line Chart
-        'area-chart': 'chart_10.jpg',                  // Area Chart
-        'box-plot': 'chart_11.jpg',                    // Box Plot
-        'population-pyramid': 'chart_12.jpg',          // Population Pyramid
-        'grouped-stacked-bar-chart': 'chart_13.jpg',   // Grouped Stacked Bar Chart
-        'heatmap-matrix': 'chart_14.jpg',              // Heatmap Matrix
-        'density-plot': 'chart_15.jpg',                // Density Plot
-        'peta': 'chart_17.jpg',                        // Peta Heatmap
-        'choropleth': 'chart_18.jpg'                   // Peta Choropleth
+        'bar-chart': 'chart_1.jpg',                    
+        'stacked-bar-chart': 'chart_2.jpg',            
+        'horizontal-stacked-bar-chart': 'chart_19.png',
+        'grouped-bar-chart': 'chart_3.jpg',            
+        '100-stacked-bar-chart': 'chart_4.jpg',        
+        'histogram': 'chart_6.jpg',                    
+        'pie-chart': 'chart_7.jpg',                    
+        'donut-chart': 'chart_8.jpg',                  
+        'line-chart': 'chart_9.jpg',                   
+        'area-chart': 'chart_10.jpg',                  
+        'box-plot': 'chart_11.jpg',                    
+        'population-pyramid': 'chart_12.jpg',          
+        'grouped-stacked-bar-chart': 'chart_13.jpg',   
+        'heatmap-matrix': 'chart_14.jpg',              
+        'density-plot': 'chart_15.jpg',                
+        'peta': 'chart_17.jpg',                        
+        'choropleth': 'chart_18.jpg'                   
     }
-    return thumbnailMap[typeCode] || 'chart_1.jpg' // fallback
+    return thumbnailMap[typeCode] || 'chart_1.jpg' 
 }
 
 const visualizationTypeOptions = props.visualizationTypes
@@ -356,24 +365,24 @@ const visualizationTypeOptions = props.visualizationTypes
     }))
 
 const previewComponentMap = {
-    // Bar Chart - basic single series bar chart
+    
     'bar-chart': ApexBarChart,
-    // Stacked Bar Chart - stacked bar chart vertical
+    
     'stacked-bar-chart': ApexStackedBarChart,
-    // Horizontal Stacked Bar Chart - menggunakan komponen khusus horizontal
+    
     'horizontal-stacked-bar-chart': ApexHorizontalStackedBarChart,
-    // Pie Chart
+    
     'pie-chart': ApexDonutChart,
     'donut-chart': ApexDonutChart,
-    // Histogram
+    
     'histogram': ApexHistogramChart,
-    // 100% Stacked Bar Chart
+    
     '100-stacked-bar-chart': ApexStackedBar100Chart,
-    // Grouped Bar Chart
+    
     'grouped-bar-chart': ApexGroupedBarChart,
-    // Population Pyramid
+    
     'population-pyramid': ApexPopulationPyramidChart,
-    // Other chart types
+    
     'line-chart': ApexLineChart,
     'area-chart': ApexAreaChart,
     'box-plot': ApexBoxPlotChart,
@@ -383,7 +392,7 @@ const previewComponentMap = {
 }
 
 const isBarOrPie = computed(() => {
-    // Simple charts with single series
+    
     return selectedVisualizationType.value && ['bar-chart', 'pie-chart', 'donut-chart', 'line-chart', 'area-chart'].includes(selectedVisualizationType.value)
 })
 
@@ -435,7 +444,7 @@ const removeCategory = (index) => {
     chartCategories.value.splice(index, 1)
 }
 
-// Multi-series charts functions
+
 const addSeriesCategory = () => {
     if (multiSeriesData.value.length === 0) {
         multiSeriesData.value.push({
@@ -466,7 +475,7 @@ const removeCategoryFromSeries = (catIndex) => {
     })
 }
 
-// Box Plot functions
+
 const addBoxPlotGroup = () => {
     boxPlotData.value.push({
         groupName: '',
@@ -482,7 +491,7 @@ const removeBoxPlotGroup = (index) => {
     boxPlotData.value.splice(index, 1)
 }
 
-// Venn Diagram functions
+
 const addVennSet = () => {
     vennSets.value.push({ name: '', size: '' })
 }
@@ -499,7 +508,7 @@ const removeVennOverlap = (index) => {
     vennOverlaps.value.splice(index, 1)
 }
 
-// Heatmap Matrix functions
+
 const addHeatmapRow = () => {
     const numCols = heatmapRows.value[0]?.columns?.length || 4
     const columns = []
@@ -530,9 +539,9 @@ const removeHeatmapColumn = () => {
     }
 }
 
-// Population Pyramid functions
+
 const addPopulationPyramidRow = () => {
-    // Preserve labels from first row if exists
+    
     const firstRow = populationPyramidData.value[0] || {}
     populationPyramidData.value.push({
         ageGroup: '',
@@ -549,7 +558,7 @@ const removePopulationPyramidRow = (index) => {
     }
 }
 
-// Grouped Stacked Bar Chart functions
+
 const addGroupedStackedGroup = () => {
     groupedStackedData.value.push({
         groupName: '',
@@ -569,7 +578,7 @@ const removeGroupedStackedGroup = (groupIndex) => {
 }
 
 const addSubgroupToGroup = (groupIndex) => {
-    // Copy stack structure from first subgroup
+    
     const firstSubgroup = groupedStackedData.value[groupIndex].subgroups[0]
     const newStacks = firstSubgroup ? firstSubgroup.stacks.map(s => ({ stackName: s.stackName, value: '' })) : [{ stackName: '', value: '' }]
     groupedStackedData.value[groupIndex].subgroups.push({
@@ -598,7 +607,7 @@ const removeStackFromAllSubgroups = (groupIndex, stackIndex) => {
     })
 }
 
-// Sync stack names across all subgroups in a group
+
 const syncStackNames = (groupIndex) => {
     const firstSubgroup = groupedStackedData.value[groupIndex].subgroups[0]
     if (!firstSubgroup) return
@@ -614,7 +623,7 @@ const syncStackNames = (groupIndex) => {
     })
 }
 
-// Histogram functions
+
 const calculateHistogramBins = (data, binSize) => {
     if (!data || data.length === 0) return { bins: [], labels: [] }
     
@@ -634,24 +643,24 @@ const calculateHistogramBins = (data, binSize) => {
         }
     }
     
-    // Calculate number of bins based on bin size
+    
     const binCount = Math.max(1, Math.ceil(range / binSize))
     const actualBinWidth = range / binCount
     
     const bins = new Array(binCount).fill(0)
     const labels = []
     
-    // Create bin labels and count frequencies
+    
     for (let i = 0; i < binCount; i++) {
         const binStart = min + i * actualBinWidth
         const binEnd = min + (i + 1) * actualBinWidth
         
-        // Format labels based on data magnitude
+        
         const decimals = range < 10 ? 2 : (range < 100 ? 1 : 0)
         labels.push(`${binStart.toFixed(decimals)} - ${binEnd.toFixed(decimals)}`)
         
         data.forEach(value => {
-            // Last bin is inclusive on the right
+            
             if (i === binCount - 1) {
                 if (value >= binStart && value <= binEnd) bins[i]++
             } else {
@@ -664,7 +673,7 @@ const calculateHistogramBins = (data, binSize) => {
 }
 
 const parseHistogramData = () => {
-    // Parse comma/newline/space separated numeric values
+    
     const text = histogramRawData.value.trim()
     if (!text) return []
     
@@ -676,12 +685,12 @@ const parseHistogramData = () => {
     return values
 }
 
-// Handle file upload - using backend API like peta visualization
+
 const handleHistogramFileChange = async (event) => {
     const file = event.target.files[0]
     if (!file) return
 
-    // Validate file type
+    
     const fileName = file.name.toLowerCase()
     const validExtensions = ['.txt', '.csv', '.xlsx', '.xls']
     const isValidFile = validExtensions.some(ext => fileName.endsWith(ext))
@@ -715,7 +724,7 @@ const handleHistogramFileChange = async (event) => {
                 return
             }
 
-            // Store parsed data
+            
             histogramRawData.value = values.join(', ')
             histogramFile.value = file
             
@@ -737,7 +746,7 @@ const handleHistogramFileChange = async (event) => {
     }
 }
 
-// Clear file upload
+
 const clearHistogramFile = () => {
     histogramFile.value = null
     if (histogramFileInput.value) {
@@ -745,12 +754,12 @@ const clearHistogramFile = () => {
     }
 }
 
-// Handle Box Plot file upload
+
 const handleBoxPlotFileChange = async (event) => {
     const file = event.target.files[0]
     if (!file) return
 
-    // Validate file type
+    
     const fileName = file.name.toLowerCase()
     const validExtensions = ['.csv', '.xlsx', '.xls']
     const isValidFile = validExtensions.some(ext => fileName.endsWith(ext))
@@ -778,16 +787,16 @@ const handleBoxPlotFileChange = async (event) => {
             console.log('Backend datasets:', chartData.datasets)
             console.log('Backend datasets[0].data:', chartData.datasets[0].data)
             
-            // Deep clone to ensure proper reactivity
+            
             const clonedData = JSON.parse(JSON.stringify(chartData))
             
-            // Update form.chart_data with parsed data
+            
             form.chart_data = clonedData
             
-            // Store in separate ref for preview (bypasses form reactivity issues)
+            
             boxPlotPreviewData.value = clonedData
             
-            // Serialize to JSON for publish validation
+            
             form.chart_data_json = JSON.stringify(clonedData)
             
             boxPlotFile.value = file
@@ -796,7 +805,7 @@ const handleBoxPlotFileChange = async (event) => {
             console.log('boxPlotPreviewData.labels:', boxPlotPreviewData.value?.labels)
             console.log('boxPlotPreviewData.datasets:', boxPlotPreviewData.value?.datasets)
             
-            // Force chart re-render with new data after DOM update
+            
             nextTick(() => {
                 chartKey.value++
                 console.log('chartKey incremented to:', chartKey.value)
@@ -818,7 +827,7 @@ const handleBoxPlotFileChange = async (event) => {
     }
 }
 
-// Clear Box Plot file upload
+
 const clearBoxPlotFile = () => {
     boxPlotFile.value = null
     if (boxPlotFileInput.value) {
@@ -827,7 +836,7 @@ const clearBoxPlotFile = () => {
     form.chart_data = { labels: [], datasets: [] }
 }
 
-// Calculate optimal bin size using Freedman-Diaconis
+
 const calculateOptimalBinSize = (data) => {
     if (!data || data.length === 0) return 10
     
@@ -836,21 +845,21 @@ const calculateOptimalBinSize = (data) => {
     const max = Math.max(...data)
     const range = max - min
     
-    // Freedman-Diaconis rule for bin width
+    
     const sorted = [...data].sort((a, b) => a - b)
     const q1Index = Math.floor(n * 0.25)
     const q3Index = Math.floor(n * 0.75)
     const iqr = sorted[q3Index] - sorted[q1Index]
     
     if (iqr === 0 || range === 0) {
-        // Fallback to Sturges' rule
+        
         return Math.max(1, Math.ceil(Math.log2(n) + 1))
     }
     
     const binWidth = 2 * iqr / Math.pow(n, 1/3)
     const optimalBins = Math.ceil(range / binWidth)
     
-    // Limit to reasonable range
+    
     return Math.max(5, Math.min(optimalBins, 50))
 }
 
@@ -887,7 +896,7 @@ const handleMapFileChange = async (event) => {
     const formData = new FormData()
     formData.append('file', file)
     
-    // Add map type parameter to distinguish between heatmap and choropleth
+    
     if (isChoropleth.value) {
         formData.append('map_type', 'choropleth')
     } else {
@@ -905,14 +914,14 @@ const handleMapFileChange = async (event) => {
                 choroplethVariables.value = response.data.variables || []
                 choroplethGeojson.value = response.data.geojson
                 
-                // Initialize variable interpretations
+                
                 choroplethVariables.value.forEach(variable => {
                     if (!variableInterpretations.value[variable]) {
                         variableInterpretations.value[variable] = ''
                     }
                 })
                 
-                // CSV Preview data
+                
                 if (response.data.preview_data && response.data.preview_headers) {
                     csvPreviewData.value = response.data.preview_data
                     csvHeaders.value = response.data.preview_headers
@@ -947,15 +956,15 @@ const handleMapFileChange = async (event) => {
 }
 
 const handlePreview = () => {
-    // Validation
-    if (!form.riset_id || !form.topic_id || !form.visualization_type_id || !form.title) {
+    
+    if (!form.riset_id || !form.topic_id || !form.category || !form.visualization_type_id || !form.title) {
         notificationTitle.value = 'Data Tidak Lengkap'
         notificationMessage.value = 'Mohon lengkapi semua field yang wajib diisi'
         showErrorNotif.value = true
         return
     }
     
-    // Validation for interpretation
+    
     if (!isChoropleth.value && !form.interpretation) {
         notificationTitle.value = 'Data Tidak Lengkap'
         notificationMessage.value = 'Mohon isi interpretasi visualisasi'
@@ -963,7 +972,7 @@ const handlePreview = () => {
         return
     }
     
-    // Validation for choropleth variable-specific interpretations
+    
     if (isChoropleth.value && choroplethVariables.value.length > 0) {
         const missingInterpretations = choroplethVariables.value.filter(
             variable => !variableInterpretations.value[variable] || variableInterpretations.value[variable].trim() === ''
@@ -988,11 +997,11 @@ const handlePreview = () => {
         const categories = validCategories.map(c => c.category)
         const values = validCategories.map(c => parseFloat(c.value) || 0)
 
-        // Format berbeda untuk pie/donut vs line/area/bar
+        
         if (['pie-chart', 'donut-chart'].includes(selectedVisualizationType.value)) {
             form.chart_data = {
                 labels: categories,
-                datasets: values  // Langsung array nilai untuk pie/donut
+                datasets: values  
             }
         } else {
             form.chart_data = {
@@ -1028,14 +1037,14 @@ const handlePreview = () => {
             geojson: choroplethGeojson.value,
             interpretations: variableInterpretations.value
         }
-        // Store all interpretations as a combined interpretation
+        
         form.interpretation = Object.entries(variableInterpretations.value)
             .map(([variable, interpretation]) => `${variable}: ${interpretation}`)
             .join('\n\n')
         chartOptions.value = {}
     }
 
-    // Handle Histogram - calculate bins from raw data
+    
     if (isHistogram.value) {
         const rawValues = parseHistogramData()
         if (rawValues.length === 0) {
@@ -1045,10 +1054,10 @@ const handlePreview = () => {
             return
         }
 
-        // Validate bin size
+        
         let binSize = parseFloat(histogramBinSize.value)
         if (histogramAutoCalculate.value || !binSize || binSize <= 0) {
-            // Auto calculate optimal bin size
+            
             const range = Math.max(...rawValues) - Math.min(...rawValues)
             const optimalBinCount = calculateOptimalBinSize(rawValues)
             binSize = range / optimalBinCount
@@ -1077,7 +1086,7 @@ const handlePreview = () => {
         chartOptions.value = {}
     }
 
-    // Handle Grouped Stacked Bar Chart
+    
     if (isGroupedStackedBar.value) {
         if (groupedStackedData.value.length === 0) {
             notificationTitle.value = 'Data Tidak Lengkap'
@@ -1086,7 +1095,7 @@ const handlePreview = () => {
             return
         }
 
-        // Validate all groups have data
+        
         const hasValidData = groupedStackedData.value.every(group => 
             group.groupName && 
             group.subgroups.length > 0 && 
@@ -1100,24 +1109,24 @@ const handlePreview = () => {
             return
         }
 
-        // Build the grouped stacked data structure
-        // Labels = Group names (x-axis main categories)
+        
+        
         const groups = groupedStackedData.value.map(g => g.groupName)
         
-        // Get all unique subgroup names across all groups
+        
         const allSubgroups = [...new Set(
             groupedStackedData.value.flatMap(g => g.subgroups.map(sg => sg.subgroupName))
         )]
         
-        // Get all unique stack names (should be consistent across subgroups)
+        
         const allStacks = [...new Set(
             groupedStackedData.value.flatMap(g => 
                 g.subgroups.flatMap(sg => sg.stacks.map(s => s.stackName))
             )
         )].filter(Boolean)
 
-        // Build datasets: for ApexCharts grouped stacked, we need series per stack category
-        // Each series represents one stack category across all subgroups of all groups
+        
+        
         const datasets = []
         
         allStacks.forEach(stackName => {
@@ -1147,7 +1156,7 @@ const handlePreview = () => {
         chartOptions.value = {}
     }
 
-    // Handle Multi-Series Charts
+    
     if (isMultiSeries.value) {
         if (multiSeriesData.value.length === 0 || multiSeriesData.value.some(s => !s.seriesName)) {
             notificationTitle.value = 'Data Tidak Lengkap'
@@ -1166,15 +1175,15 @@ const handlePreview = () => {
         chartOptions.value = {}
     }
 
-    // Handle Box Plot
+    
     if (isBoxPlot.value) {
-        // If file was uploaded, use the data from file (already in boxPlotPreviewData)
+        
         if (boxPlotFile.value && boxPlotPreviewData.value?.datasets?.length > 0) {
-            // Data already set from file upload, just use it
+            
             form.chart_data = boxPlotPreviewData.value
             chartOptions.value = {}
         } else {
-            // Manual input mode - check if manual data exists
+            
             const validBoxPlotData = boxPlotData.value.filter(g => 
                 g.groupName && (g.min || g.q1 || g.median || g.q3 || g.max)
             )
@@ -1202,13 +1211,13 @@ const handlePreview = () => {
             }]
 
             form.chart_data = { labels, datasets }
-            // Also update boxPlotPreviewData for preview rendering
+            
             boxPlotPreviewData.value = { labels, datasets }
             chartOptions.value = {}
         }
     }
 
-    // Handle Venn Diagram
+    
     if (isVennDiagram.value) {
         if (vennSets.value.length === 0) {
             notificationTitle.value = 'Data Tidak Lengkap'
@@ -1233,7 +1242,7 @@ const handlePreview = () => {
         chartOptions.value = {}
     }
 
-    // Handle Heatmap Matrix
+    
     if (isHeatmapMatrix.value) {
         if (heatmapRows.value.length === 0) {
             notificationTitle.value = 'Data Tidak Lengkap'
@@ -1252,7 +1261,7 @@ const handlePreview = () => {
         chartOptions.value = {}
     }
 
-    // Handle Density Plot (use same as histogram/bar)
+    
     if (isDensityPlot.value) {
         const validCategories = chartCategories.value.filter(c => c.category && c.value)
         if (validCategories.length === 0) {
@@ -1275,7 +1284,7 @@ const handlePreview = () => {
         prepareApexChart(categories, values)
     }
 
-    // Handle Population Pyramid
+    
     if (isPopulationPyramid.value) {
         if (populationPyramidData.value.length === 0) {
             notificationTitle.value = 'Data Tidak Lengkap'
@@ -1306,7 +1315,7 @@ const handlePreview = () => {
         chartOptions.value = {}
     }
 
-    // Increment chart key to force re-render
+    
     chartKey.value++
     
     showPreview.value = true
@@ -1322,15 +1331,15 @@ const handlePreview = () => {
 }
 
 const requestSubmit = () => {
-    // Validate and prepare data
-    if (!form.riset_id || !form.topic_id || !form.visualization_type_id || !form.title) {
+    
+    if (!form.riset_id || !form.topic_id || !form.category || !form.visualization_type_id || !form.title) {
         notificationTitle.value = 'Data Tidak Lengkap'
         notificationMessage.value = 'Mohon lengkapi semua field yang wajib diisi'
         showErrorNotif.value = true
         return
     }
     
-    // Validation for non-choropleth charts
+    
     if (!isChoropleth.value && !form.interpretation) {
         notificationTitle.value = 'Data Tidak Lengkap'
         notificationMessage.value = 'Mohon isi interpretasi visualisasi'
@@ -1361,11 +1370,11 @@ const requestSubmit = () => {
             return
         }
     } else if (isHistogram.value) {
-        // Histogram validation will be done below
+        
     } else if (isGroupedStackedBar.value) {
-        // Grouped Stacked Bar validation will be done below  
+        
     } else if (isMultiSeries.value || isBoxPlot.value || isVennDiagram.value || isHeatmapMatrix.value || isDensityPlot.value) {
-        // Validate JSON data
+        
         if (!form.chart_data_json) {
             notificationTitle.value = 'Data Tidak Lengkap'
             notificationMessage.value = 'Mohon isi data JSON untuk grafik ini'
@@ -1382,7 +1391,7 @@ const requestSubmit = () => {
         }
     }
 
-    // Prepare data similar to handlePreview but don't show preview
+    
     if (isBarOrPie.value) {
         const validCategories = chartCategories.value.filter(c => c.category && c.value)
         const categories = validCategories.map(c => c.category)
@@ -1415,7 +1424,7 @@ const requestSubmit = () => {
         }
         chartOptions.value = {}
     } else if (isMultiSeries.value) {
-        // Validate Multi-Series Charts (Stacked Bar, Grouped Bar, Grouped Stacked Bar)
+        
         if (multiSeriesData.value.length === 0) {
             notificationTitle.value = 'Data Series Kosong'
             notificationMessage.value = 'Mohon tambahkan minimal satu series untuk grafik ini'
@@ -1455,7 +1464,7 @@ const requestSubmit = () => {
         }
         chartOptions.value = {}
     } else if (isPopulationPyramid.value) {
-        // Validate Population Pyramid
+        
         if (populationPyramidData.value.length === 0) {
             notificationTitle.value = 'Data Population Pyramid Kosong'
             notificationMessage.value = 'Mohon tambahkan minimal satu kelompok usia'
@@ -1487,13 +1496,13 @@ const requestSubmit = () => {
         }
         chartOptions.value = {}
     } else if (isBoxPlot.value) {
-        // Check if we have file-uploaded data first
+        
         if (boxPlotFile.value && boxPlotPreviewData.value?.datasets?.length > 0) {
-            // Use data from file upload - already validated by backend
+            
             form.chart_data = boxPlotPreviewData.value
             chartOptions.value = {}
         } else {
-            // Validate manual Box Plot input
+            
             if (boxPlotData.value.length === 0) {
                 notificationTitle.value = 'Data Box Plot Kosong'
                 notificationMessage.value = 'Mohon tambahkan minimal satu kelompok untuk box plot atau upload file data'
@@ -1501,7 +1510,7 @@ const requestSubmit = () => {
                 return
             }
 
-            // Filter out empty groups
+            
             const validGroups = boxPlotData.value.filter(g => 
                 g.groupName && (g.min || g.q1 || g.median || g.q3 || g.max)
             )
@@ -1520,12 +1529,12 @@ const requestSubmit = () => {
                 const q3 = parseFloat(group.q3);
                 const max = parseFloat(group.max);
                 
-                // Check all values exist
+                
                 if (!group.groupName || isNaN(min) || isNaN(q1) || isNaN(median) || isNaN(q3) || isNaN(max)) {
                     return false;
                 }
                 
-                // Check correct order: Min ≤ Q1 ≤ Median ≤ Q3 ≤ Max
+                
                 return min <= q1 && q1 <= median && median <= q3 && q3 <= max;
             });
 
@@ -1558,7 +1567,7 @@ const requestSubmit = () => {
             chartOptions.value = {}
         }
     } else if (isVennDiagram.value) {
-        // Validate Venn Diagram
+        
         if (vennSets.value.length < 2 || vennSets.value.length > 3) {
             notificationTitle.value = 'Jumlah Set Tidak Valid'
             notificationMessage.value = 'Venn Diagram membutuhkan 2-3 set'
@@ -1587,7 +1596,7 @@ const requestSubmit = () => {
         }
         chartOptions.value = {}
     } else if (isHistogram.value) {
-        // Validate Histogram
+        
         const rawValues = parseHistogramData()
         if (rawValues.length === 0) {
             notificationTitle.value = 'Data Histogram Kosong'
@@ -1596,7 +1605,7 @@ const requestSubmit = () => {
             return
         }
 
-        // Validate bin size
+        
         let binSize = parseFloat(histogramBinSize.value)
         if (histogramAutoCalculate.value || !binSize || binSize <= 0) {
             const range = Math.max(...rawValues) - Math.min(...rawValues)
@@ -1625,7 +1634,7 @@ const requestSubmit = () => {
         }
         chartOptions.value = {}
     } else if (isGroupedStackedBar.value) {
-        // Validate Grouped Stacked Bar Chart
+        
         if (groupedStackedData.value.length === 0) {
             notificationTitle.value = 'Data Grouped Stacked Kosong'
             notificationMessage.value = 'Mohon tambahkan minimal satu group'
@@ -1646,7 +1655,7 @@ const requestSubmit = () => {
             return
         }
 
-        // Build the grouped stacked data structure
+        
         const groups = groupedStackedData.value.map(g => g.groupName)
         const allSubgroups = [...new Set(
             groupedStackedData.value.flatMap(g => g.subgroups.map(sg => sg.subgroupName))
@@ -1684,7 +1693,7 @@ const requestSubmit = () => {
         }
         chartOptions.value = {}
     } else if (isHeatmapMatrix.value) {
-        // Validate Heatmap Matrix
+        
         if (heatmapRows.value.length === 0) {
             notificationTitle.value = 'Data Heatmap Kosong'
             notificationMessage.value = 'Mohon tambahkan minimal satu baris untuk heatmap'
@@ -1715,7 +1724,7 @@ const requestSubmit = () => {
         }
         chartOptions.value = {}
     } else if (isDensityPlot.value) {
-        // Validate Density Plot (uses same structure as histogram)
+        
         const validCategories = chartCategories.value.filter(c => c.category && c.value)
         
         if (validCategories.length === 0) {
@@ -1757,6 +1766,7 @@ const performSubmit = async () => {
         const payload = {
             riset_id: form.riset_id,
             topic_id: form.topic_id,
+            category: form.category,
             visualization_type_id: form.visualization_type_id,
             title: form.title,
             interpretation: form.interpretation,
@@ -1845,6 +1855,7 @@ const initializeEditingState = async () => {
     const editing = props.editingVisualization
 
     form.riset_id = editing.riset_id ?? null
+    form.category = editing.category || 'Umum'
     form.visualization_type_id = editing.visualization_type_id
     form.title = editing.title
     form.interpretation = editing.interpretation
@@ -1882,11 +1893,11 @@ const initializeEditingState = async () => {
         selectedVariable.value = editing.chart_data?.selectedVariable || ''
         choroplethGeojson.value = editing.chart_data?.geojson || null
         
-        // Load variable-specific interpretations
+        
         if (editing.chart_data?.interpretations) {
             variableInterpretations.value = editing.chart_data.interpretations
         } else {
-            // Parse from combined interpretation if available
+            
             choroplethVariables.value.forEach(variable => {
                 variableInterpretations.value[variable] = ''
             })
@@ -1894,7 +1905,7 @@ const initializeEditingState = async () => {
         
         chartCategories.value = []
     } else if (isPopulationPyramid.value) {
-        // Load population pyramid data
+        
         const labels = editing.chart_data?.labels || []
         const datasets = editing.chart_data?.datasets || []
         const leftData = datasets[0]?.data || []
@@ -1915,7 +1926,7 @@ const initializeEditingState = async () => {
         }
         chartCategories.value = []
     } else if (isMultiSeries.value) {
-        // Load multi-series data from saved format
+        
         const labels = editing.chart_data?.labels || []
         const datasets = editing.chart_data?.datasets || []
         
@@ -1932,7 +1943,7 @@ const initializeEditingState = async () => {
         }
         chartCategories.value = []
     } else if (isBoxPlot.value) {
-        // Load box plot data
+        
         const datasets = editing.chart_data?.datasets || []
         const boxData = datasets[0]?.data || []
         
@@ -1950,7 +1961,7 @@ const initializeEditingState = async () => {
         }
         chartCategories.value = []
     } else if (isVennDiagram.value) {
-        // Load venn diagram data
+        
         vennSets.value = (editing.chart_data?.vennData?.sets || []).map(s => ({
             name: s.name || '',
             size: s.size ?? ''
@@ -1966,7 +1977,7 @@ const initializeEditingState = async () => {
         }
         chartCategories.value = []
     } else if (isHeatmapMatrix.value) {
-        // Load heatmap data
+        
         const labels = editing.chart_data?.labels || []
         const datasets = editing.chart_data?.datasets || []
         
@@ -1983,7 +1994,7 @@ const initializeEditingState = async () => {
         }
         chartCategories.value = []
     } else if (isDensityPlot.value) {
-        // Load density plot data (same format as bar/pie)
+        
         const labels = editing.chart_data?.labels || []
         const dataset = editing.chart_data?.datasets?.[0]?.data || []
         chartCategories.value = labels.map((label, idx) => ({
@@ -1995,12 +2006,12 @@ const initializeEditingState = async () => {
             addCategory()
         }
     } else if (isHistogram.value) {
-        // Load histogram data
+        
         const rawData = editing.chart_data?.rawData || []
         const binSize = editing.chart_data?.binSize || ''
         const autoCalculate = editing.chart_data?.autoCalculate || false
         
-        // Convert raw data array to string format for the textarea
+        
         if (rawData.length > 0) {
             histogramRawData.value = rawData.join(', ')
         }
@@ -2009,7 +2020,7 @@ const initializeEditingState = async () => {
         
         chartCategories.value = []
     } else if (isGroupedStackedBar.value) {
-        // Load grouped stacked bar data
+        
         const rawGroupedData = editing.chart_data?.rawGroupedData || []
         
         if (rawGroupedData.length > 0) {
@@ -2578,33 +2589,33 @@ const renderMap = () => {
     const mapContainer = document.getElementById('previewMap')
     if (!mapContainer || mapData.value.length === 0) return
 
-    // Clear existing map
+    
     if (mapInstance.value) {
         mapInstance.value.remove()
     }
     mapContainer.innerHTML = ''
 
-    // Calculate center
+    
     const avgLat = mapData.value.reduce((sum, p) => sum + p.lat, 0) / mapData.value.length
     const avgLng = mapData.value.reduce((sum, p) => sum + p.lng, 0) / mapData.value.length
 
-    // Create map
+    
     mapInstance.value = L.map('previewMap').setView([avgLat, avgLng], 10)
 
-    // Add tile layer
+    
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '© OpenStreetMap contributors',
         maxZoom: 18
     }).addTo(mapInstance.value)
 
-    // Prepare heatmap data
+    
     const heatData = mapData.value.map(point => [
         point.lat,
         point.lng,
         point.density/100
     ])
 
-    // Add heatmap layer
+    
     L.heatLayer(heatData, {
         radius: 25,
         blur: 15,
@@ -2618,7 +2629,7 @@ const renderMap = () => {
         }
     }).addTo(mapInstance.value)
 
-    // Add markers for reference (optional)
+    
     mapData.value.forEach(point => {
         L.circleMarker([point.lat, point.lng], {
             radius: 3,
@@ -2634,9 +2645,9 @@ const renderMap = () => {
 }
 
 const generateColors = (count) => {
-    // Template colors matching the design system
+    
     const pklColors = ['#ef874b', '#50829b', '#748d63', '#fcda7b', '#8174a0', '#f69a5c']
-    // Repeat colors if more than available
+    
     const colors = []
     for (let i = 0; i < count; i++) {
         colors.push(pklColors[i % pklColors.length])
@@ -2648,33 +2659,33 @@ const renderChoroplethMap = () => {
     const mapContainer = document.getElementById('previewchoroplethMap')
     if (!mapContainer || choroplethData.value.length === 0 || !selectedVariable.value) return
 
-    // Clear existing map
+    
     if (mapInstance.value) {
         mapInstance.value.remove()
     }
     mapContainer.innerHTML = ''
 
-    // Create map centered on Yogyakarta
+    
     mapInstance.value = L.map('previewchoroplethMap').setView([-7.7956, 110.3695], 9)
 
-    // Add tile layer
+    
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '© OpenStreetMap contributors',
         maxZoom: 18
     }).addTo(mapInstance.value)
 
-    // Get values for the selected variable
+    
     const values = choroplethData.value.map(region => parseFloat(region[selectedVariable.value]) || 0)
     const minValue = Math.min(...values)
     const maxValue = Math.max(...values)
 
-    // Enhanced color scale function with better colors
+    
     const getColor = (value) => {
-        if (maxValue === minValue) return '#ef874b' // Single color if all values are the same
+        if (maxValue === minValue) return '#ef874b' 
         
         const ratio = (value - minValue) / (maxValue - minValue)
         
-        // Blue to red gradient for choropleth
+        
         if (ratio < 0.1) return '#f7fbff'
         else if (ratio < 0.2) return '#deebf7'
         else if (ratio < 0.4) return '#c6dbef'
@@ -2683,11 +2694,11 @@ const renderChoroplethMap = () => {
         else return '#3182bd'
     }
 
-    // Use GeoJSON data if available
+    
     if (choroplethGeojson.value && choroplethGeojson.value.features) {
         const geoJsonLayer = L.geoJSON(choroplethGeojson.value, {
             style: (feature) => {
-                // Find matching data for this region by ID
+                
                 const regionData = choroplethData.value.find(region => 
                     String(region.id) === String(feature.properties.id)
                 )
@@ -2705,20 +2716,20 @@ const renderChoroplethMap = () => {
                 }
             },
             onEachFeature: (feature, layer) => {
-                // Find matching data for popup by ID
+                
                 const regionData = choroplethData.value.find(region => 
                     String(region.id) === String(feature.properties.id)
                 )
                 
                 if (regionData) {
-                    // Create popup content with all variables
+                    
                     let popupContent = `
                         <div class="p-3 min-w-[200px]">
                             <h4 class="font-semibold text-lg mb-2 text-[#7A2509]">${feature.properties.name}</h4>
                             <div class="space-y-1">
                     `
                     
-                    // Add all variables to popup
+                    
                     choroplethVariables.value.forEach(variable => {
                         const varValue = parseFloat(regionData[variable]) || 0
                         const isSelected = variable === selectedVariable.value
@@ -2746,7 +2757,7 @@ const renderChoroplethMap = () => {
                     })
                 }
                 
-                // Add hover effects
+                
                 layer.on({
                     mouseover: (e) => {
                         const layer = e.target
@@ -2765,14 +2776,14 @@ const renderChoroplethMap = () => {
             }
         }).addTo(mapInstance.value)
 
-        // Fit map to GeoJSON bounds
+        
         mapInstance.value.fitBounds(geoJsonLayer.getBounds())
     }
 
-    // Add enhanced legend
+    
     addchoroplethLegend(minValue, maxValue)
     
-    // Add variable info panel
+    
     addVariableInfoPanel()
 }
 
@@ -2864,10 +2875,10 @@ const addVariableInfoPanel = () => {
         </div>
         
         <main class="max-w-6xl mx-auto p-4 sm:p-4">
-            <!-- Form Input -->
+            
             <div class="bg-[var(--color-surface)] rounded-lg shadow-md border border-[var(--color-border)] mb-6 overflow-hidden">
                 <div class="relative h-32 overflow-hidden">
-                    <!-- Batik Pattern -->
+                    
                     <div class="absolute inset-0">
                         <img src="/images/assets/pattern-batik.svg" alt="Pattern Batik" class="w-full h-full object-cover" />
                     </div>
@@ -2880,7 +2891,7 @@ const addVariableInfoPanel = () => {
                     </div>
 
                     <div class="space-y-6">
-                    <!-- Riset -->
+                    
                     <FormSelect 
                         label="Pilih Riset" 
                         v-model="form.riset_id"
@@ -2890,7 +2901,7 @@ const addVariableInfoPanel = () => {
                         required 
                     />
 
-                    <!-- Sub Topik -->
+                    
                     <FormSelect 
                         label="Pilih Sub Topik" 
                         v-model="form.topic_id"
@@ -2901,7 +2912,16 @@ const addVariableInfoPanel = () => {
                         required 
                     />
 
-                    <!-- Jenis Grafik - picker dengan preview -->
+                    <FormSelect
+                        label="Pilih Sub-Sub Topik"
+                        v-model="form.category"
+                        :options="subSubTopicOptions"
+                        :error="form.errors.category"
+                        placeholder="-- Pilih Sub-Sub Topik --"
+                        required
+                    />
+
+                    
                     <div class="mb-2">
                         <label class="block text-sm font-semibold text-black mb-1">
                             Pilih Jenis Grafik <span class="text-red-600">*</span>
@@ -2910,7 +2930,7 @@ const addVariableInfoPanel = () => {
                             Klik salah satu kartu di bawah untuk memilih jenis grafik. Setiap kartu menampilkan contoh visualisasi.
                         </p>
 
-                        <!-- Search Bar -->
+                        
                         <div class="mb-4">
                             <div class="relative">
                                 <input
@@ -2935,7 +2955,7 @@ const addVariableInfoPanel = () => {
                             </div>
                         </div>
 
-                        <!-- Grid Layout - Responsive: 2 cols (mobile), 3 cols (sm), 4 cols (md), 6 cols (lg) -->
+                        
                         <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
                             <button
                                 v-for="vt in filteredVisualizationTypes"
@@ -2969,7 +2989,7 @@ const addVariableInfoPanel = () => {
                             </button>
                         </div>
 
-                        <!-- Empty State -->
+                        
                         <div
                             v-if="filteredVisualizationTypes.length === 0"
                             class="text-center py-12"
@@ -2992,7 +3012,7 @@ const addVariableInfoPanel = () => {
                         </p>
                     </div>
 
-                    <!-- Judul Visualisasi -->
+                    
                     <FormInput 
                         label="Judul Visualisasi" 
                         v-model="form.title"
@@ -3001,7 +3021,7 @@ const addVariableInfoPanel = () => {
                         required 
                     />
 
-                    <!-- Dynamic Form: Chart Data Input -->
+                    
                     <div v-if="isBarOrPie" class="border-t pt-6">
                         <h3 class="text-lg font-semibold mb-4">Input Data Kategori dan Nilai</h3>
                         <div class="space-y-3">
@@ -3045,11 +3065,11 @@ const addVariableInfoPanel = () => {
                         </button>
                     </div>
 
-                    <!-- Dynamic Form: Histogram -->
+                    
                     <div v-if="isHistogram" class="border-t pt-6">
                         <h3 class="text-lg font-semibold mb-4">Input Data Histogram</h3>
                         
-                        <!-- File Upload -->
+                        
                         <div class="mb-6">
                             <label class="block text-sm font-medium mb-2">
                                 File Data Numerik
@@ -3067,11 +3087,11 @@ const addVariableInfoPanel = () => {
                             </p>
                         </div>
 
-                        <!-- Bin Size Configuration -->
+                        
                         <div class="mb-6 border rounded-lg p-4 bg-gray-50">
                             <h4 class="text-sm font-semibold mb-3">Pengaturan Bin (Interval)</h4>
                             
-                            <!-- Auto Calculate Toggle -->
+                            
                             <div class="mb-4 flex items-center gap-3">
                                 <label class="inline-flex items-center cursor-pointer">
                                     <input
@@ -3084,7 +3104,7 @@ const addVariableInfoPanel = () => {
                                 </label>
                             </div>
 
-                            <!-- Manual Bin Size Input -->
+                            
                             <div v-if="!histogramAutoCalculate" class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
                                     <label class="block text-sm font-medium mb-2">
@@ -3105,17 +3125,17 @@ const addVariableInfoPanel = () => {
                                 </div>
                             </div>
 
-                            <!-- Auto Calculate Active Info -->
+                            
                             <div v-else class="p-3 bg-green-50 rounded-lg border border-green-200">
                                 <p class="text-sm text-green-700">
-                                    ✓ Ukuran bin akan dihitung otomatis menggunakan Freedman-Diaconis Rule
+                                     Ukuran bin akan dihitung otomatis menggunakan Freedman-Diaconis Rule
                                 </p>
                             </div>
                         </div>
 
-                        <!-- Data Preview -->
+                        
                         <div v-if="parseHistogramData().length > 0" class="mb-4 p-4 bg-green-50 rounded-lg border border-green-200">
-                            <h4 class="text-sm font-semibold text-green-900 mb-2">✓ Data Valid</h4>
+                            <h4 class="text-sm font-semibold text-green-900 mb-2"> Data Valid</h4>
                             <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
                                 <div>
                                     <span class="text-green-700">Jumlah Data:</span>
@@ -3138,12 +3158,12 @@ const addVariableInfoPanel = () => {
                         
                         <div v-else-if="histogramRawData" class="mb-4 p-3 bg-yellow-50 rounded-lg border border-yellow-200">
                             <p class="text-sm text-yellow-700">
-                                ⚠️ Belum ada data numerik yang valid terdeteksi
+                                Belum ada data numerik yang valid terdeteksi
                             </p>
                         </div>
                     </div>
 
-                    <!-- Dynamic Form: Peta -->
+                    
                     <div v-if="isPeta" class="border-t pt-6">
                         <h3 class="text-lg font-semibold mb-4">Upload Data Peta</h3>
                         <div class="space-y-3">
@@ -3166,12 +3186,12 @@ const addVariableInfoPanel = () => {
                                 Memproses file...
                             </div>
                             <div v-if="mapData.length > 0" class="text-sm text-green-600">
-                                ✓ {{ mapData.length }} titik data berhasil dimuat
+                                {{ mapData.length }} titik data berhasil dimuat
                             </div>
                         </div>
                     </div>
 
-                    <!-- Dynamic Form: Choropleth -->
+                    
                     <div v-if="isChoropleth" class="border-t pt-6">
                         <h3 class="text-lg font-semibold mb-4">Upload Data Peta Choropleth</h3>
                         <div class="space-y-3">
@@ -3196,11 +3216,11 @@ const addVariableInfoPanel = () => {
                                 Memproses file...
                             </div>
                             <div v-if="choroplethData.length > 0" class="text-sm text-green-600">
-                                ✓ {{ choroplethData.length }} data daerah berhasil dimuat dengan {{ choroplethVariables.length }} variabel
+                                {{ choroplethData.length }} data daerah berhasil dimuat dengan {{ choroplethVariables.length }} variabel
                             </div>
                         </div>
                         
-                        <!-- CSV Preview Table -->
+                        
                         <div v-if="csvPreviewData.length > 0" class="mt-6">
                             <h4 class="text-sm font-medium text-gray-700 mb-3">Preview Data (5 baris pertama):</h4>
                             <div class="overflow-x-auto border rounded-lg">
@@ -3229,11 +3249,11 @@ const addVariableInfoPanel = () => {
                         </div>
                     </div>
 
-                    <!-- Dynamic Form: Multi-Series Charts (Stacked, Grouped) -->
+                    
                     <div v-if="isMultiSeries" class="border-t pt-6">
                         <h3 class="text-lg font-semibold mb-4">Input Data Multi-Series</h3>
                         <div class="space-y-6">
-                            <!-- Series List -->
+                            
                             <div v-for="(series, seriesIndex) in multiSeriesData" :key="seriesIndex" 
                                  class="border rounded-lg p-4 bg-gray-50">
                                 <div class="flex items-center justify-between mb-3">
@@ -3253,7 +3273,7 @@ const addVariableInfoPanel = () => {
                                     </button>
                                 </div>
 
-                                <!-- Categories for this series -->
+                                
                                 <div class="space-y-2 mt-3">
                                     <h4 class="text-sm font-medium text-gray-700">Data Kategori:</h4>
                                     <div v-for="(cat, catIndex) in series.categories" :key="catIndex"
@@ -3303,7 +3323,7 @@ const addVariableInfoPanel = () => {
                         </div>
                     </div>
 
-                    <!-- Dynamic Form: Grouped Stacked Bar Chart -->
+                    
                     <div v-if="isGroupedStackedBar" class="border-t pt-6">
                         <h3 class="text-lg font-semibold mb-4">Input Data Grouped Stacked Bar Chart</h3>
                         <p class="text-sm text-gray-600 mb-4">
@@ -3314,7 +3334,7 @@ const addVariableInfoPanel = () => {
                         </p>
                         
                         <div class="space-y-6">
-                            <!-- Groups -->
+                            
                             <div v-for="(group, groupIndex) in groupedStackedData" :key="groupIndex" 
                                  class="border-2 border-blue-200 rounded-lg p-4 bg-blue-50">
                                 <div class="flex items-center justify-between mb-4">
@@ -3334,7 +3354,7 @@ const addVariableInfoPanel = () => {
                                     </button>
                                 </div>
 
-                                <!-- Subgroups within this group -->
+                                
                                 <div class="space-y-4 ml-4">
                                     <div v-for="(subgroup, subgroupIndex) in group.subgroups" :key="subgroupIndex"
                                          class="border border-green-200 rounded-lg p-3 bg-green-50">
@@ -3355,7 +3375,7 @@ const addVariableInfoPanel = () => {
                                             </button>
                                         </div>
 
-                                        <!-- Stacks within this subgroup -->
+                                        
                                         <div class="space-y-2 ml-4">
                                             <h5 class="text-sm font-medium text-gray-600">Stack Categories:</h5>
                                             <div v-for="(stack, stackIndex) in subgroup.stacks" :key="stackIndex"
@@ -3417,11 +3437,11 @@ const addVariableInfoPanel = () => {
                         </div>
                     </div>
 
-                    <!-- Dynamic Form: Box Plot -->
+                    
                     <div v-if="isBoxPlot" class="border-t pt-6">
                         <h3 class="text-lg font-semibold mb-4">Input Data Box Plot</h3>
                         
-                        <!-- File Upload Section -->
+                        
                         <div class="mb-6">
                             <label class="block text-sm font-medium text-gray-700 mb-2">
                                 File Data (Excel/CSV)
@@ -3448,9 +3468,9 @@ const addVariableInfoPanel = () => {
                             </div>
                             
                             
-                            <!-- Example Format -->
+                            
                             <div class="mt-4 p-3 bg-blue-50 rounded-lg border border-blue-200">
-                                <p class="text-xs font-semibold text-blue-800 mb-2">📝 Contoh Format File:</p>
+                                <p class="text-xs font-semibold text-blue-800 mb-2">Contoh Format File:</p>
                                 <pre class="text-xs text-blue-700 font-mono">Kelompok, Nilai
 Grup A, 10
 Grup A, 15
@@ -3460,10 +3480,10 @@ Grup B, 18</pre>
                             </div>
                         </div>
                         
-                        <!-- Data Preview -->
+                        
                         <div v-if="form.chart_data?.labels && form.chart_data.labels.length > 0" class="mb-4 p-4 bg-green-50 rounded-lg border border-green-200">
                             <div class="flex items-center gap-2">
-                                <span class="text-green-600 text-lg">✓</span>
+                                <span class="text-green-600 text-lg"></span>
                                 <span class="text-sm font-semibold text-green-800">
                                     {{ form.chart_data.labels.length }} Kelompok Dimuat
                                     <span v-if="form.chart_data.datasets?.length > 1 && form.chart_data.datasets[1]?.type === 'scatter'" class="text-orange-600">
@@ -3477,14 +3497,14 @@ Grup B, 18</pre>
                         </div>
                     </div>
 
-                    <!-- Dynamic Form: Population Pyramid -->
+                    
                     <div v-if="isPopulationPyramid" class="border-t pt-6">
                         <h3 class="text-lg font-semibold mb-4">Input Data Population Pyramid</h3>
                         <p class="text-sm text-gray-600 mb-4">
                             Masukkan kategori dan nilai untuk kedua sisi (contoh: Laki-laki dan Perempuan)
                         </p>
                         
-                        <!-- Label Input for Left and Right -->
+                        
                         <div class="grid grid-cols-2 gap-3 mb-4">
                             <FormInput
                                 label="Label Sisi Kiri"
@@ -3545,14 +3565,14 @@ Grup B, 18</pre>
                         </button>
                     </div>
 
-                    <!-- Dynamic Form: Venn Diagram -->
+                    
                     <div v-if="isVennDiagram" class="border-t pt-6">
                         <h3 class="text-lg font-semibold mb-4">Input Data Venn Diagram</h3>
                         <p class="text-sm text-gray-600 mb-4">
                             Masukkan 2-3 set dan tentukan nilai irisan (overlap) antar set
                         </p>
                         
-                        <!-- Sets Input -->
+                        
                         <div class="mb-6">
                             <h4 class="text-sm font-medium text-gray-700 mb-3">Set:</h4>
                             <div class="space-y-3">
@@ -3594,7 +3614,7 @@ Grup B, 18</pre>
                             </button>
                         </div>
 
-                        <!-- Overlaps Input -->
+                        
                         <div v-if="vennOverlaps.length > 0">
                             <h4 class="text-sm font-medium text-gray-700 mb-3">Irisan (Overlap):</h4>
                             <div class="space-y-3">
@@ -3616,7 +3636,7 @@ Grup B, 18</pre>
                         </div>
                     </div>
 
-                    <!-- Dynamic Form: Heatmap Matrix -->
+                    
                     <div v-if="isHeatmapMatrix" class="border-t pt-6">
                         <h3 class="text-lg font-semibold mb-4">Input Data Heatmap Matrix</h3>
                         <p class="text-sm text-gray-600 mb-4">
@@ -3684,7 +3704,7 @@ Grup B, 18</pre>
                         </div>
                     </div>
 
-                    <!-- Dynamic Form: Density Plot -->
+                    
                     <div v-if="isDensityPlot" class="border-t pt-6">
                         <h3 class="text-lg font-semibold mb-4">Input Data Density Plot</h3>
                         <p class="text-sm text-gray-600 mb-4">
@@ -3731,7 +3751,7 @@ Grup B, 18</pre>
                         </button>
                     </div>
 
-                    <!-- Interpretasi untuk semua tipe visualisasi -->
+                    
                     <div v-if="!isChoropleth">
                         <FormTextarea
                             label="Interpretasi"
@@ -3743,7 +3763,7 @@ Grup B, 18</pre>
                         />
                     </div>
                     
-                    <!-- Variable-specific interpretations for Choropleth -->
+                    
                     <div v-if="isChoropleth && choroplethVariables.length > 0" class="border-t pt-6">
                         <h3 class="text-lg font-semibold mb-4">Interpretasi per Variabel</h3>
                         <p class="text-sm text-gray-600 mb-4">
@@ -3762,7 +3782,7 @@ Grup B, 18</pre>
                         </div>
                     </div>
 
-                    <!-- Action Buttons -->
+                    
                     <div class="flex justify-end gap-3 pt-4">
                         <button 
                             @click="handleReset"
@@ -3787,7 +3807,7 @@ Grup B, 18</pre>
             </div>
         </div>
 
-            <!-- Preview Section -->
+            
             <div 
                 v-if="showPreview"
                 class="bg-[var(--color-surface)] rounded-lg shadow-md p-6 border border-[var(--color-border)]"
@@ -3797,7 +3817,7 @@ Grup B, 18</pre>
                     <h3 class="text-[24px] font-bold text-[var(--color-text)] mt-2">{{ form.title }}</h3>
                 </div>
 
-                <!-- ApexChart Preview (Bar/Pie) -->
+                
                 <div v-if="isBarOrPie" class="mb-6 bg-white rounded-lg p-4">
                     <VueApexCharts 
                         :key="'simple-chart-' + chartKey"
@@ -3808,10 +3828,10 @@ Grup B, 18</pre>
                     />
                 </div>
 
-                <!-- Histogram Preview -->
+                
                 <div v-if="isHistogram" class="mb-6 bg-white rounded-lg p-4">
                     <div class="mb-4 p-4 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg border border-blue-200">
-                        <h4 class="font-semibold text-blue-900 mb-3">📊 Informasi Histogram</h4>
+                        <h4 class="font-semibold text-blue-900 mb-3">Informasi Histogram</h4>
                         <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
                             <div class="bg-white p-3 rounded-lg shadow-sm">
                                 <p class="text-gray-500 text-xs mb-1">Total Data</p>
@@ -3848,7 +3868,7 @@ Grup B, 18</pre>
                     />
                 </div>
 
-                <!-- Multi-Series Charts Preview -->
+                
                 <div v-if="selectedVisualizationType === 'stacked-bar-chart'" class="mb-6 bg-white rounded-lg p-4">
                     <ApexStackedBarChart 
                         :key="'stacked-' + chartKey"
@@ -3858,7 +3878,7 @@ Grup B, 18</pre>
                     />
                 </div>
 
-                <!-- Horizontal Stacked Bar Chart Preview -->
+                
                 <div v-if="selectedVisualizationType === 'horizontal-stacked-bar-chart'" class="mb-6 bg-white rounded-lg p-4">
                     <ApexHorizontalStackedBarChart 
                         :key="'horizontal-stacked-' + chartKey"
@@ -3904,7 +3924,7 @@ Grup B, 18</pre>
                     />
                 </div>
 
-                <!-- Population Pyramid Preview -->
+                
                 <div v-if="isPopulationPyramid" class="mb-6 bg-white rounded-lg p-4">
                     <ApexPopulationPyramidChart 
                         :key="'pyramid-' + chartKey"
@@ -3914,7 +3934,7 @@ Grup B, 18</pre>
                     />
                 </div>
 
-                <!-- Box Plot Preview -->
+                
                 <div v-if="isBoxPlot && boxPlotPreviewData?.labels?.length > 0" class="mb-6 bg-white rounded-lg p-4">
                     <ApexBoxPlotChart 
                         :key="'boxplot-' + chartKey"
@@ -3924,7 +3944,7 @@ Grup B, 18</pre>
                     />
                 </div>
 
-                <!-- Heatmap Matrix Preview -->
+                
                 <div v-if="isHeatmapMatrix" class="mb-6 bg-white rounded-lg p-4">
                     <ApexHeatmapChart 
                         :key="'heatmap-' + chartKey"
@@ -3934,7 +3954,7 @@ Grup B, 18</pre>
                     />
                 </div>
 
-                <!-- Density Plot Preview -->
+                
                 <div v-if="isDensityPlot" class="mb-6 bg-white rounded-lg p-4">
                     <ApexDensityChart 
                         :key="'density-' + chartKey"
@@ -3944,7 +3964,7 @@ Grup B, 18</pre>
                     />
                 </div>
 
-                <!-- Venn Diagram Preview -->
+                
                 <div v-if="isVennDiagram" class="mb-6 bg-white rounded-lg p-4">
                     <VennDiagramChart 
                         :key="'venn-' + chartKey"
@@ -3954,7 +3974,7 @@ Grup B, 18</pre>
                     />
                 </div>
 
-                <!-- Map Preview -->
+                
                 <div v-if="isPeta" class="mb-6">
                     <div 
                         id="previewMap" 
@@ -3962,7 +3982,7 @@ Grup B, 18</pre>
                     ></div>
                 </div>
 
-                <!-- choropleth Map Preview -->
+                
                 <div v-if="isChoropleth" class="mb-6">
                     <div class="flex justify-between items-center mb-4">
                         <h4 class="text-lg font-semibold">Peta Choropleth Interaktif</h4>
@@ -3976,7 +3996,7 @@ Grup B, 18</pre>
                         </div>
                     </div>
                     
-                    <!-- Interactive Controls -->
+                    
                     <div v-if="choroplethVariables.length > 1" class="mb-4 p-4 bg-gray-50 rounded-lg">
                         <h5 class="text-sm font-medium mb-3 text-gray-700">Pilih Variabel untuk Ditampilkan:</h5>
                         <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2">
@@ -4002,11 +4022,11 @@ Grup B, 18</pre>
                     ></div>
                 </div>
 
-                <!-- Interpretation -->
+                
                 <div class="mb-6">
                     <h3 class="text-lg font-semibold mb-2">Interpretasi</h3>
                     
-                    <!-- For Choropleth with multiple variables -->
+                    
                     <div v-if="isChoropleth && choroplethVariables.length > 1">
                         <div class="mb-4">
                             <h4 class="text-md font-medium mb-2 text-gray-700">Interpretasi untuk: {{ selectedVariable }}</h4>
@@ -4015,7 +4035,7 @@ Grup B, 18</pre>
                             </div>
                         </div>
                         
-                        <!-- Show all interpretations in tabs or accordion -->
+                        
                         <details class="border rounded-lg p-4 bg-white">
                             <summary class="cursor-pointer font-medium text-gray-700 hover:text-[#7A2509]">
                                 Lihat interpretasi semua variabel
@@ -4029,7 +4049,7 @@ Grup B, 18</pre>
                         </details>
                     </div>
                     
-                    <!-- For other visualizations or single variable choropleth -->
+                    
                     <div v-else class="p-4 bg-gray-50 rounded-lg text-justify leading-relaxed">
                         <template v-if="isChoropleth && choroplethVariables.length === 1">
                             {{ variableInterpretations[choroplethVariables[0]] || form.interpretation }}
@@ -4040,7 +4060,7 @@ Grup B, 18</pre>
                     </div>
                 </div>
 
-                <!-- Publish Button -->
+                
                 <div class="flex justify-end">
                     <button
                         @click="requestSubmit"
@@ -4061,7 +4081,7 @@ Grup B, 18</pre>
             </div>
         </main>
 
-        <!-- Dialogs -->
+        
         <ConfirmDialog
             :show="confirmState.show"
             :message="confirmState.message"
@@ -4102,12 +4122,12 @@ Grup B, 18</pre>
 </template>
 
 <style scoped>
-/* Leaflet fixes */
+
 :deep(.leaflet-container) {
     z-index: 1;
 }
 
-/* Custom Leaflet Popup Styling */
+
 :deep(.leaflet-popup-content-wrapper) {
     border-radius: 8px;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
@@ -4129,7 +4149,7 @@ Grup B, 18</pre>
     border-bottom: 1px solid #e5e7eb;
 }
 
-/* ApexCharts customization */
+
 :deep(.apexcharts-canvas) {
     margin: 0 auto;
 }
@@ -4139,7 +4159,7 @@ Grup B, 18</pre>
     border: 1px solid #ddd;
 }
 
-/* Variable selector buttons */
+
 .variable-button {
     transition: all 0.2s ease-in-out;
 }

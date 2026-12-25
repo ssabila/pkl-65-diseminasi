@@ -57,7 +57,7 @@ function togglePasswordVisibility() {
 
 <template>
     <div class="mb-4">
-        <!-- Label -->
+        
         <label :for="inputId" class="block text-sm font-semibold text-black mb-1">
             {{ label }}
             <span v-if="required" class="text-red-600">*</span>
@@ -83,7 +83,7 @@ function togglePasswordVisibility() {
                 "
             />
 
-            <!-- Password Toggle -->
+            
             <button
                 v-if="type === 'password'"
                 type="button"
@@ -115,12 +115,12 @@ function togglePasswordVisibility() {
             </button>
         </div>
 
-        <!-- Error -->
+        
         <p v-if="error" class="mt-1 text-xs text-red-600">
             {{ error }}
         </p>
 
-        <!-- Helper Text -->
+        
         <p v-if="help && !error" class="mt-1 text-xs text-gray-600">
             {{ help }}
         </p>

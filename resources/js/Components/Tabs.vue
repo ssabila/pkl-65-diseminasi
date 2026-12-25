@@ -32,7 +32,7 @@ const switchTab = index => {
 <template>
     <div>
         <div class="border-b border-gray-200 dark:border-gray-700">
-            <!-- Desktop Tabs -->
+            
             <nav class="hidden sm:flex -mb-px space-x-8" aria-label="Tabs">
                 <button
                     v-for="(tab, index) in tabs"
@@ -46,7 +46,7 @@ const switchTab = index => {
                     ]"
                     :aria-current="activeTab === index ? 'page' : undefined"
                     @click="switchTab(index)">
-                    <!-- Chart Bar Icon -->
+                    
                     <svg
                         v-if="tab.icon === 'chart-bar'"
                         :class="['w-4 h-4', tab.color || 'text-gray-500']"
@@ -64,7 +64,7 @@ const switchTab = index => {
                             stroke-linejoin="round"
                             d="M13.5 10.5H21A7.5 7.5 0 0 0 13.5 3v7.5Z" />
                     </svg>
-                    <!-- Document Text Icon -->
+                    
                     <svg
                         v-else-if="tab.icon === 'document-text'"
                         :class="['w-4 h-4', tab.color || 'text-gray-500']"
@@ -77,7 +77,7 @@ const switchTab = index => {
                             stroke-width="2"
                             d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                     </svg>
-                    <!-- Document Duplicate Icon -->
+                    
                     <svg
                         v-else-if="tab.icon === 'document-duplicate'"
                         :class="['w-4 h-4', tab.color || 'text-gray-500']"
@@ -94,7 +94,7 @@ const switchTab = index => {
                 </button>
             </nav>
 
-            <!-- Mobile Dropdown -->
+            
             <div class="sm:hidden">
                 <label for="tab-selector" class="sr-only">Select a tab</label>
                 <select

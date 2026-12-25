@@ -118,9 +118,9 @@ const navigationSections = reactive([
 <template>
     <aside data-sidebar-content class="nav-sidebar flex flex-col h-full" @click.stop>
 
-        <!-- Top Bar with Hamburger and Logo/Title -->
+        
         <div class="bg-pkl-base-orange px-4 py-3 flex items-center gap-3 border-b border-orange-400">
-            <!-- Hamburger Button -->
+            
             <button
                 type="button"
                 class="p-2 rounded-md text-white hover:bg-orange-500/50 transition-colors focus:outline-none focus:ring-2 focus:ring-orange-300"
@@ -139,7 +139,7 @@ const navigationSections = reactive([
                 </svg>
             </button>
             
-            <!-- Logo and Title Section -->
+            
             <div class="flex items-center gap-3 flex-1">
                 <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center flex-shrink-0">
                     <img src="/images/assets/LOGO-PKL_REV8.png" class="w-8 h-8 object-contain" alt="Logo PKL 65">
@@ -153,7 +153,7 @@ const navigationSections = reactive([
 
         <nav class="flex-1 overflow-y-auto py-6 px-4 bg-pkl-base-orange" aria-labelledby="nav-heading">
             <ul class="space-y-3">
-                <!-- Dashboard -->
+                
                 <li>
                     <Link
                         :href="route('dashboard')"
@@ -178,7 +178,7 @@ const navigationSections = reactive([
                     </Link>
                 </li>
 
-                <!-- Data -->
+                
                 <li>
                     <Link
                         :href="route('admin.data')"
@@ -207,7 +207,7 @@ const navigationSections = reactive([
             </ul>
         </nav>
 
-        <!-- Beranda Diseminasi Button at Bottom -->
+        
         <div class="bg-pkl-base-orange px-3 py-4 border-t border-orange-400">
             <Link
                 :href="route('home')"

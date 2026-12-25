@@ -95,7 +95,7 @@ const getIconBgColor = (index) => {
 
     <div class="min-h-screen bg-[#FFFBDF]">
         <div class="max-w-6xl mx-auto px-6 py-6">
-            <!-- Header -->
+            
             <div class="mb-8">
                 <h1 class="text-4xl font-bold text-[#7A2509] mb-2">
                     Dashboard Admin
@@ -103,7 +103,7 @@ const getIconBgColor = (index) => {
                 <p class="text-gray-600">Riwayat diseminasi yang telah dibuat admin</p>
             </div>
             
-            <!-- Stats Cards -->
+            
             <div class="grid grid-cols-3 gap-6 mb-8">
                 <div class="bg-white rounded-xl p-6 shadow-sm">
                     <div class="text-gray-500 text-sm mb-2">Total Diseminasi</div>
@@ -121,7 +121,7 @@ const getIconBgColor = (index) => {
                 </div>
             </div>
 
-            <!-- Visualizations List -->
+            
             <div class="space-y-4">
                 <div 
                     v-for="(viz, index) in visualizations"
@@ -129,7 +129,7 @@ const getIconBgColor = (index) => {
                     class="bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow duration-200 flex justify-between items-center"
                 >
                     <div class="flex items-center gap-5">
-                        <!-- Icon -->
+                        
                         <div 
                             class="w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0"
                             :style="{ backgroundColor: getIconBgColor(index) }"
@@ -146,13 +146,13 @@ const getIconBgColor = (index) => {
                             </svg>
                         </div>
 
-                        <!-- Info -->
+                        
                         <div>
                             <h3 class="font-semibold text-[#7A2509] text-lg mb-1">
                                 {{ viz.title }}
                             </h3>
                             <p class="text-sm text-gray-600 mb-2">
-                                {{ viz.topic_name }} &middot; {{ viz.type_name }}
+                                {{ viz.category }} &middot; {{ viz.topic_name }} &middot; {{ viz.type_name }}
                             </p>
                             <p class="text-sm text-gray-500 mb-1 line-clamp-2">
                                 {{ viz.interpretation }}
@@ -165,7 +165,7 @@ const getIconBgColor = (index) => {
                         </div>
                     </div>
 
-                    <!-- Action Buttons -->
+                    
                     <div class="flex gap-3 flex-shrink-0">
                         <button 
                             @click="handleEdit(viz.id)"
@@ -186,7 +186,7 @@ const getIconBgColor = (index) => {
                     </div>
                 </div>
 
-                <!-- Empty State -->
+                
                 <div 
                     v-if="visualizations.length === 0"
                     class="bg-white rounded-xl p-12 text-center shadow-sm"
@@ -219,7 +219,7 @@ const getIconBgColor = (index) => {
 </template>
 
 <style scoped>
-/* Smooth transitions */
+
 button {
     transition: all 0.2s ease-in-out;
 }

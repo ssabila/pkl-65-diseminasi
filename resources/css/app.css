@@ -106,7 +106,7 @@
 @import 'tailwindcss';
 @source "../views";
 
-/* Theme Configuration */
+
 @theme {
     --primary-gradient-from: #0d9488;
     --primary-gradient-to: #14b8a6;
@@ -120,7 +120,7 @@
     --error-color: #ef4444;
     --error-color-rgb: 239, 68, 68;
 
-    /* --- KUSTOMISASI PKL 65 --- */
+    
     --color-pkl-base-orange: #F58220;
     --color-pkl-base-cream: #FFFBDF;
 
@@ -138,7 +138,7 @@ html {
     scroll-behavior: smooth;
 }
 
-/* Animated Background Keyframes */
+
 @keyframes slowRotate {
     from {
         transform: rotate(0deg) scale(1.5);
@@ -181,7 +181,6 @@ html {
     }
 }
 
-/* New Animations for Login Page Redesign */
 @keyframes spin-slow {
     from {
         transform: rotate(0deg);
@@ -238,7 +237,7 @@ html {
     }
 }
 
-/* Animation Utility Classes */
+
 .animate-spin-slow {
     animation: spin-slow 120s linear infinite;
 }
@@ -260,14 +259,14 @@ html {
     animation: bounce-gentle 3s ease-in-out infinite;
 }
 
-/* Scattered Flower Styles */
+
 .flower {
     position: absolute;
     pointer-events: none;
     opacity: 0.5;
 }
 
-/* Flower positions and animations - scattered randomly with BIGGER sizes */
+
 .flower-1 {
     top: -5%;
     left: -3%;
@@ -361,7 +360,7 @@ html {
     opacity: 0.25;
 }
 
-/* Additional flowers for fuller coverage */
+
 .flower-13 {
     top: 3%;
     left: 45%;
@@ -436,22 +435,22 @@ html {
 }
 
 
-/* Base color variables for light/dark themes */
+
 :root {
     --color-bg: #ffffff;
     --color-surface: #ffffff;
     --color-surface-muted: #f9fafb;
-    /* gray-50 */
+    
     --color-border: #e5e7eb;
-    /* gray-200 */
+    
     --color-border-strong: #d1d5db;
-    /* gray-300 */
+    
     --color-text: #111827;
-    /* gray-900 */
+    
     --color-text-muted: #4b5563;
-    /* gray-600 */
+    
 
-    /* === PKL 65 THEME COLORS VARIABLES === */
+    
     --pkl-orange: #EF874B;
     --pkl-yellow: #FCDA7B;
     --pkl-maroon: #7A2509;
@@ -460,35 +459,35 @@ html {
 
 .dark {
     --color-bg: #111827;
-    /* gray-900 */
+    
     --color-surface: #1f2937;
-    /* gray-800 */
+    
     --color-surface-muted: #111827;
-    /* gray-900 */
+    
     --color-border: #374151;
-    /* gray-700 */
+    
     --color-border-strong: #4b5563;
-    /* gray-600 */
+    
     --color-text: #e5e7eb;
-    /* gray-200 */
+    
     --color-text-muted: #9ca3af;
-    /* gray-400 */
+    
 }
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Base Styles */
+
 textarea:focus,
 input:focus {
     outline: none;
 }
 
-/* FilePond Customizations */
+
 .filepond--drop-label {
     font-family: var(--font-sans);
 }
 
-/* Utility Classes */
+
 .main-heading,
 .sub-heading {
     font-size: 1.5rem;
@@ -510,7 +509,7 @@ input:focus {
     padding: 0.125rem;
 }
 
-/* Table Styles */
+
 .table-header {
     padding-left: 1.5rem;
     padding-right: 1.5rem;
@@ -564,7 +563,7 @@ input:focus {
     background-color: var(--color-surface);
 }
 
-/* Form Elements */
+
 .select-input {
     padding-left: 0.75rem;
     padding-right: 0.75rem;
@@ -609,7 +608,7 @@ input:focus {
     box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
 }
 
-/* Link Styles */
+
 .link {
     color: var(--primary-color);
     text-decoration: underline;
@@ -620,7 +619,7 @@ input:focus {
     color: var(--primary-hover);
 }
 
-/* Form Input States */
+
 input:focus,
 textarea:focus,
 select:focus {
@@ -637,7 +636,7 @@ select:focus {
     box-shadow: 0 0 0 0.2rem rgba(var(--primary-color-rgb), 0.15);
 }
 
-/* Form Input Error States */
+
 .error {
     border-color: var(--error-color);
     transition-property: box-shadow;
@@ -661,7 +660,7 @@ select:focus {
     box-shadow: 0 0 0 0.2rem rgba(var(--error-color-rgb), 0.15);
 }
 
-/* Autofill Styles */
+
 input:-webkit-autofill {
     -webkit-text-fill-color: inherit !important;
     background-color: var(--color-surface) !important;
@@ -674,7 +673,7 @@ input:-webkit-autofill {
     box-shadow: inset 0 0 0 9999px var(--color-surface) !important;
 }
 
-/* Code Block Styles */
+
 pre {
     font-family:
         ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
@@ -687,7 +686,7 @@ pre {
 
 @layer components {
 
-    /* Button Styles */
+    
     [class*='btn-'] {
         text-transform: capitalize;
     }
@@ -875,15 +874,13 @@ pre {
     }
 }
 
-/* =========================================
-   NAVIGATION STYLES (UPDATED)
-   ========================================= */
+
 
 .nav-sidebar {
     height: 100%;
     display: flex;
     flex-direction: column;
-    /* Background Sidebar dasar menggunakan variabel PKL Orange */
+    
     background-color: var(--color-pkl-base-orange);
     box-shadow:
         0 10px 15px -3px rgba(0, 0, 0, 0.1),
@@ -893,7 +890,7 @@ pre {
     transition-timing-function: ease-in-out;
 }
 
-/* --- Base Nav Item (Layout) --- */
+
 .nav-item {
     display: flex;
     align-items: center;
@@ -907,50 +904,50 @@ pre {
     margin-bottom: 2px;
 }
 
-/* --- 1. STATE: ACTIVE (Sedang Dipilih) --- */
-/* Background Kuning, Tulisan Coklat Maroon */
+
+
 .nav-item-active {
     background-color: #FCDA7B;
-    /* Kuning */
+    
     color: #7A2509;
-    /* Coklat Maroon */
+    
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
 }
 
-/* Icon saat Active: Ikut warna Coklat */
+
 .nav-icon-active {
     color: #7A2509;
 }
 
-/* --- 2. STATE: DEFAULT (Tidak Dipilih) --- */
-/* Background Transparan, Tulisan Putih */
+
+
 .nav-item-default {
     background-color: transparent;
     color: #ffffff;
-    /* Putih */
+    
 }
 
-/* Icon saat Default: Putih */
+
 .nav-icon-default {
     color: #ffffff;
     transition: color 200ms ease-in-out;
 }
 
-/* --- 3. HOVER EFFECT (Hanya pada Default) --- */
-/* Saat di-hover, berubah jadi Kuning & Coklat (Seperti Active) */
+
+
 .nav-item-default:hover {
     background-color: #FCDA7B;
-    /* Jadi Kuning */
+    
     color: #7A2509;
-    /* Jadi Coklat */
+    
 }
 
-/* Saat item di-hover, paksa icon di dalamnya jadi Coklat juga */
+
 .nav-item-default:hover .nav-icon-default {
     color: #7A2509;
 }
 
-/* --- Icon Sizing --- */
+
 .nav-icon {
     width: 20px;
     height: 20px;
@@ -958,7 +955,7 @@ pre {
     flex-shrink: 0;
 }
 
-/* --- Dropdown Styles --- */
+
 .nav-dropdown {
     width: 100%;
     display: flex;
@@ -970,13 +967,13 @@ pre {
     transition: all 200ms ease-in-out;
 }
 
-/* Dropdown Active */
+
 .nav-dropdown.nav-item-active {
     background-color: #FCDA7B;
     color: #7A2509;
 }
 
-/* Dropdown Default */
+
 .nav-dropdown.nav-item-default {
     color: #ffffff;
 }
@@ -986,7 +983,7 @@ pre {
     color: #7A2509;
 }
 
-/* Child Item (Sub-menu) */
+
 .nav-child-item {
     display: flex;
     align-items: center;
@@ -995,11 +992,11 @@ pre {
     transition: all 200ms ease-in-out;
 }
 
-/* Divider Style */
+
 .nav-divider {
     height: 1px;
     width: 100%;
-    /* Divider putih transparan agar terlihat di background orange */
+    
     background-color: rgba(255, 255, 255, 0.3);
     margin-top: 0.5rem;
     margin-bottom: 0.5rem;
@@ -1011,7 +1008,7 @@ pre {
     background-color: var(--color-pkl-base-orange);
 }
 
-/* PKL Helper Classes (Utility) */
+
 .bg-pkl-orange {
     background-color: var(--pkl-orange);
 }
@@ -1028,18 +1025,18 @@ pre {
     color: var(--pkl-maroon);
 }
 
-/* ===================================== */
-/* FLOWER ANIMATED BACKGROUND (LOGIN) */
-/* ===================================== */
+
+
+
 
 .bg-flower {
     position: relative;
     background-color: #FFFBDF;
-    /* warna dasar */
+    
     overflow: hidden;
 }
 
-/* LAYER BUNGA */
+
 .bg-flower::before {
     content: "";
     position: absolute;
@@ -1047,14 +1044,14 @@ pre {
     background-image: url("/images/assets/bunga1.png");
     background-repeat: repeat;
     background-size: 280px;
-    /* ukuran bunga lebih besar */
+    
     opacity: 0.25;
     animation: flower-spin 180s linear infinite;
     z-index: 0;
     will-change: transform;
 }
 
-/* ANIMASI MUTER */
+
 @keyframes flower-spin {
     from {
         transform: rotate(0deg);

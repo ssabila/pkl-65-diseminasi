@@ -25,7 +25,7 @@ const content = {
             subtitle: 'Mandiri (Online Based)',
             desc: 'Pengisian mandiri via web untuk pekerja remote/freelance yang tidak terikat lokasi.',
             icon: 'globe',
-            color: 'text-[#748D63]', // Hijau Sage
+            color: 'text-[#748D63]', 
             bg: 'bg-[#748D63]/10',
             border: 'border-[#748D63]/30'
         }
@@ -53,7 +53,7 @@ const assets = {
     daun: '/images/assets/ornamen-daun-sudut.svg',
     batik: '/images/assets/pattern-batik.png', 
     abstrak: '/images/assets/lanskap-gunung-abstrak.svg',
-    fasihLogo: '/images/assets/fasih.png' // Logo FASIH
+    fasihLogo: '/images/assets/fasih.png' 
 };
 
 const colors = {

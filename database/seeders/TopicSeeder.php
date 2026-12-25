@@ -11,12 +11,10 @@ class TopicSeeder extends Seeder
 {
     public function run(): void
     {
-        // Ambil semua riset
         $risets = Riset::all();
 
         foreach ($risets as $index => $riset) {
 
-            // Jumlah sub topik per riset (kamu bisa atur custom jika perlu)
             $totalTopics = match ($riset->slug) {
                 'riset-1' => 3,
                 'riset-2' => 4,
@@ -30,8 +28,6 @@ class TopicSeeder extends Seeder
 
                 $name = "Sub Topik $i";
                 $slug = Str::slug("{$riset->slug}-{$name}"); 
-                // contoh output: riset-1-sub-topik-1
-
                 Topic::updateOrCreate(
                     [
                         'slug' => $slug,
@@ -47,6 +43,6 @@ class TopicSeeder extends Seeder
             }
         }
 
-        $this->command->info("✓ Topics seeded successfully");
+        $this->command->info("Topics seeded successfully");
     }
 }

@@ -1,23 +1,4 @@
-<!--
-  MetricWidget - Bold brutalist metric card with geometric accents
 
-  Features:
-  - Strong border and sharp edges for brutalist aesthetic
-  - Large monospace numbers with tabular layout
-  - Colored top bar and corner triangle accent
-  - Trend indicators with up/down/neutral symbols
-  - Auto-formats numbers with locale
-  - Minimal icon display
-
-  Usage:
-  <MetricWidget
-    title="Total Revenue"
-    :value="84621"
-    trend="up"
-    :change="12.5"
-    :svg="revenueIconSVG"
-    color="emerald" />
--->
 <script setup>
 defineProps({
     title: {
@@ -86,7 +67,7 @@ const formatChange = change => {
                     </h3>
                 </div>
 
-                <!-- Icon - minimal square -->
+                
                 <div v-if="svg" class="ml-3 sm:ml-4 shrink-0">
                     <svg
                         class="w-4 h-4 sm:w-5 sm:h-5"
@@ -102,7 +83,7 @@ const formatChange = change => {
                 </div>
             </div>
 
-            <!-- Main value - monospace, large -->
+            
             <div class="mb-2 sm:mb-3">
                 <span
                     class="font-mono text-3xl sm:text-4xl font-semibold text-[var(--color-text)] tracking-tight leading-none tabular-nums">

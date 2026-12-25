@@ -20,12 +20,10 @@ use Laravel\Fortify\Contracts\LoginResponse as LoginResponseContract;
 
 class FortifyServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     */
+    
     public function register(): void
     {
-        // Bind custom LoginResponse untuk redirect ke dashboard setelah login
+        
         $this->app->singleton(LoginResponseContract::class, function () {
             return new class implements LoginResponseContract {
                 public function toResponse($request)
@@ -38,9 +36,7 @@ class FortifyServiceProvider extends ServiceProvider
         });
     }
 
-    /**
-     * Bootstrap any application services.
-     */
+    
     public function boot(): void
     {
         Fortify::createUsersUsing(CreateNewUser::class);
@@ -89,13 +85,11 @@ class FortifyServiceProvider extends ServiceProvider
             return Inertia::render('Auth/Verify');
         });
 
-        // Prevent Laravel default auto login after creating account
         app()->singleton(
             \Laravel\Fortify\Contracts\RegisterResponse::class,
             RegisterResponse::class,
         );
 
-        // Custom login response for proper Inertia redirect
         app()->singleton(
             \Laravel\Fortify\Contracts\LoginResponse::class,
             LoginResponse::class,

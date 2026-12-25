@@ -1,462 +1,390 @@
-# Aplikasi Diseminasi Riset & Visualisasi Data
+# Aplikasi Diseminasi Riset dan Visualisasi Data
 
-## 📋 Deskripsi Singkat
+Aplikasi web untuk menyajikan hasil riset dalam bentuk data terstruktur, dokumen, dashboard, dan visualisasi interaktif.
 
-Aplikasi **Diseminasi Riset & Visualisasi Data** adalah platform web modern yang dirancang untuk mengelola, mendistribusikan, dan memvisualisasikan hasil penelitian secara interaktif. Aplikasi ini memungkinkan pengguna untuk membuat berbagai jenis visualisasi data termasuk grafik, peta choropleth, dan dashboard analitik yang dapat disesuaikan.
+Teknologi utama:
 
-Fitur utama:
-- 📊 Berbagai jenis visualisasi data (charts, peta interaktif, dll)
-- 🔐 Sistem autentikasi dan manajemen pengguna
-- 📄 Manajemen dokumen penelitian
-- 🗺️ Visualisasi peta choropleth interaktif
-- 📈 Dashboard analitik dengan data real-time
-- 🔍 Search dan filtering data
-- 📱 UI responsif dengan Tailwind CSS
-- 🎨 Dark mode support
+- Laravel 12 dan PHP 8.2+
+- Inertia.js 2 dan Vue 3
+- Vite 6 dan Tailwind CSS 4
+- MySQL atau MariaDB
+- ApexCharts dan Leaflet
+- Spatie Laravel Permission
+- Laravel Fortify dan Sanctum
 
----
+## Gambaran Alur Aplikasi
 
-## 🚀 Cara Implementasi
+Data utama tersusun dalam hierarki berikut:
 
-### Prerequisites (Persyaratan Awal)
+```text
+Riset
+└── Topik
+    └── Visualisasi
+        ├── jenis visualisasi
+        ├── data grafik
+        ├── opsi grafik
+        └── interpretasi
+```
 
-Sebelum memulai, pastikan Anda telah menginstall:
-- **PHP 8.2+**
-- **Node.js 18+** dan npm/yarn
-- **Composer**
-- **Database** (SQLite, MySQL, atau PostgreSQL)
+Alur pengguna aplikasi:
 
-### Langkah-Langkah Instalasi
+1. Pengguna membuka halaman publik untuk melihat hasil riset atau dokumen.
+2. `PageController` membaca data riset, topik, dan visualisasi yang berstatus published.
+3. Data diteruskan ke komponen Vue melalui Inertia.
+4. Komponen grafik merender `chart_data` dan `chart_options` sesuai `type_code`.
+5. Pengguna dengan role `Super Admin` atau `Riset User` dapat membuka dashboard terautentikasi.
+6. `Riset User` dibatasi pada riset yang ditetapkan melalui kolom `riset_id` pada pengguna.
 
-#### 1. Clone Repository dan Setup Environment
-```bash
-# Clone project
-git clone <repository-url>
-cd PKL-65-Diseminasi
+## Persyaratan
 
-# Copy file environment
-cp .env.example .env
+- PHP 8.2 atau lebih baru
+- Composer 2
+- Node.js 18 atau lebih baru
+- npm
+- MySQL atau MariaDB
+- Ekstensi PHP yang umum digunakan Laravel, termasuk `pdo_mysql`, `mbstring`, `openssl`, `fileinfo`, dan `gd`
 
-# Generate application key
+Untuk Windows, Laragon, XAMPP, atau Larasail dapat digunakan sebagai lingkungan database dan web server.
+
+## Instalasi Lokal
+
+### 1. Masuk ke direktori proyek
+
+### 2. Buat file konfigurasi
+
+Salin `.env.example` menjadi `.env`. Pada PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+### 3. Pasang dependency
+
+```powershell
+composer install
+npm install
+```
+
+### 4. Buat application key
+
+```powershell
 php artisan key:generate
 ```
 
-#### 2. Install Dependencies
+### 5. Buat dan konfigurasi database
 
-**Backend (PHP/Laravel):**
-```bash
-composer install
-```
-
-**Frontend (Node.js/Vue):**
-```bash
-npm install
-# atau jika menggunakan yarn
-yarn install
-```
-
-#### 3. Setup Database
-
-```bash
-# Jalankan migration
-php artisan migrate
-
-# (Optional) Jalankan seeder untuk data awal
-php artisan db:seed
-```
-
-#### 4. Build Assets Frontend
-
-```bash
-# Development
-npm run dev
-
-# Production
-npm run build
-```
-
-#### 5. Jalankan Aplikasi
-
-**Terminal 1 - Development Server:**
-```bash
-php artisan serve
-```
-
-Aplikasi akan berjalan di `http://localhost:8000`
-
-**Terminal 2 - Vite Development Server:**
-```bash
-npm run dev
-```
-
-Vite akan serve assets di `http://localhost:5173`
-
----
-
-## 🛠️ Teknologi & Tools yang Digunakan
-
-### Backend Framework & Libraries
-
-| Teknologi | Versi | Kegunaan |
-|-----------|-------|----------|
-| **Laravel** | ^12.0 | Framework web PHP utama |
-| **Inertia.js** | ^2.0 | Server-side rendering untuk Vue components |
-| **Laravel Sanctum** | ^4.0 | API authentication & token management |
-| **Laravel Scout** | ^10.15 | Full-text search dengan Typesense |
-| **Laravel Fortify** | ^1.23 | Autentikasi & user management |
-| **Spatie Permission** | ^6.10 | Role-based access control (RBAC) |
-| **Spatie Backup** | ^9.1 | Automated database & file backups |
-| **Spatie Health** | ^1.34 | Application health monitoring |
-| **Owen Auditing** | ^14.0 | Audit trail & activity logging |
-| **Intervention Image** | ^3.11 | Image manipulation & processing |
-| **Maatwebsite Excel** | ^3.1 | Excel file import/export |
-| **Typesense** | ^5.1 | Advanced search engine |
-| **Algolia Search** | ^5.30.0 | Full-text search alternative |
-
-### Frontend Framework & Libraries
-
-| Teknologi | Versi | Kegunaan |
-|-----------|-------|----------|
-| **Vue 3** | - | Progressive JavaScript framework |
-| **Vite** | ^6.2.0 | Next-gen frontend build tool |
-| **Tailwind CSS** | ^4.0.1 | Utility-first CSS framework |
-| **TailwindCSS PostCSS** | ^4.0.1 | PostCSS plugin untuk Tailwind |
-| **TailwindCSS Forms** | ^0.5.7 | Styled form components |
-| **Heroicons Vue** | ^2.1.5 | Beautiful Vue icon library |
-| **Leaflet** | ^1.9.4 | Interactive maps library |
-| **Vue-Leaflet** | ^0.10.1 | Vue wrapper untuk Leaflet |
-| **Leaflet.heat** | ^0.2.0 | Heatmap layer untuk peta |
-| **ApexCharts** | ^4.7.0 | Modern charting library |
-| **TanStack Vue Table** | ^8.20.5 | Headless table component |
-| **FilePond** | ^4.32.7 | Drag & drop file upload |
-| **html2canvas** | ^1.4.1 | Screenshot dan export functionality |
-| **dotenv** | ^16.4.5 | Environment variable management |
-| **Axios** | ^1.6.4 | HTTP client untuk API calls |
-| **AOS** | ^2.3.4 | Animate on scroll library |
-
-### Development Tools
-
-| Tool | Versi | Kegunaan |
-|------|-------|----------|
-| **ESLint** | ^9.36.0 | JavaScript linting & code quality |
-| **ESLint Vue Plugin** | ^10.5.0 | ESLint rules untuk Vue |
-| **Prettier** | - | Code formatter |
-| **PostCSS** | ^8.5.1 | CSS transformation tool |
-| **Autoprefixer** | ^10.4.20 | Vendor prefixes otomatis |
-| **Terser** | ^5.39.2 | JavaScript minifier |
-| **Pest** | ^3.8 | Testing framework PHP |
-| **PHPUnit** | - | Unit testing framework |
-| **Faker** | ^1.9.1 | Generate fake data untuk testing |
-
-### Project Structure & Config Tools
-
-| File/Folder | Kegunaan |
-|-------------|----------|
-| **vite.config.js** | Konfigurasi Vite build tool |
-| **tailwind.config.js** | Konfigurasi Tailwind CSS |
-| **postcss.config.js** | Konfigurasi PostCSS processors |
-| **eslint.config.js** | ESLint rules & configuration |
-| **.env** | Environment variables configuration |
-
----
-
-## 📁 Struktur Folder Utama
-
-```
-project/
-├── app/
-│   ├── Http/
-│   │   ├── Controllers/        # Request handlers
-│   │   │   ├── Admin/
-│   │   │   ├── Auth/
-│   │   │   ├── DashboardController.php
-│   │   │   ├── DataController.php
-│   │   │   └── PageController.php
-│   │   ├── Middleware/         # HTTP middleware
-│   │   └── Requests/           # Form request validation
-│   ├── Models/
-│   │   ├── Riset.php           # Research model
-│   │   ├── Topic.php           # Topic/category model
-│   │   ├── Visualization.php   # Visualization config
-│   │   ├── Document.php        # Research documents
-│   │   ├── User.php            # User model
-│   │   └── LoginHistory.php    # Login tracking
-│   ├── Services/               # Business logic services
-│   ├── Traits/                 # Reusable class traits
-│   └── Providers/              # Service providers
-├── routes/
-│   ├── web.php                 # Web routes
-│   ├── api.php                 # API routes
-│   └── console.php             # Artisan commands
-├── resources/
-│   ├── js/
-│   │   ├── Pages/              # Vue page components
-│   │   ├── Components/         # Reusable Vue components
-│   │   ├── Layouts/            # Layout components
-│   │   ├── app.js              # Main app entry
-│   │   └── darkMode.js         # Dark mode functionality
-│   ├── css/
-│   │   └── app.css             # Global styles
-│   └── views/                  # Blade templates (if any)
-├── database/
-│   ├── migrations/             # Database schema
-│   ├── seeders/                # Data seeders
-│   └── factories/              # Model factories for testing
-├── public/
-│   ├── geojson/                # GeoJSON data untuk peta
-│   ├── sample-data/            # Sample data files
-│   ├── test_choropleth.csv     # Test choropleth data
-│   └── build/                  # Production assets (generated)
-├── config/
-│   ├── app.php                 # App configuration
-│   ├── database.php            # Database config
-│   ├── auth.php                # Authentication config
-│   ├── permission.php          # Permission & role config
-│   └── (lainnya)
-├── storage/
-│   ├── app/                    # User file uploads
-│   ├── logs/                   # Application logs
-│   └── framework/              # Cached files
-├── tests/
-│   ├── Feature/                # Feature tests
-│   └── Unit/                   # Unit tests
-├── vendor/                     # PHP dependencies (generated)
-├── node_modules/               # NPM dependencies (generated)
-└── bootstrap/                  # Application bootstrap
-```
-
----
-
-## 📊 Fitur Utama Aplikasi
-
-### 1. Manajemen Riset
-- Create, Read, Update, Delete penelitian
-- Kategorisasi per topik
-- Publish/draft management
-- Audit trail untuk setiap perubahan
-
-### 2. Visualisasi Data
-Mendukung berbagai jenis visualisasi:
-- **Charts**: Line, Bar, Pie, Area, Scatter
-- **Maps**: Choropleth maps dengan data dinamis
-- **Heatmaps**: Untuk visualisasi kepadatan data
-- **Dashboards**: Custom dashboard dengan multiple charts
-
-### 3. Peta Choropleth Interaktif
-- Upload data CSV/Excel
-- Auto-detect variabel dari data
-- Interactive legend & tooltips
-- Export as image (html2canvas)
-- Multiple variable visualization
-- Lihat [CHOROPLETH_GUIDE.md](CHOROPLETH_GUIDE.md) untuk detail lengkap
-
-### 4. File Management
-- Upload dokumen penelitian
-- Drag & drop upload dengan FilePond
-- File validation (tipe & ukuran)
-- Download & sharing
-
-### 5. User Authentication & Authorization
-- Login/Register dengan email
-- Role-based access control (Admin, Editor, Viewer)
-- Activity logging
-- Login history tracking
-
-### 6. Search & Filter
-- Full-text search dengan Typesense
-- Advanced filtering options
-- Algolia integration (alternative)
-
-### 7. Dashboard Analytics
-- Real-time data metrics
-- Customizable widgets
-- Data export (Excel, CSV)
-- Chart export (PNG/JPG)
-
----
-
-## 🔧 Perintah Artisan Penting
-
-```bash
-# Database
-php artisan migrate              # Run migrations
-php artisan migrate:rollback     # Rollback migrations
-php artisan db:seed              # Run seeders
-php artisan tinker               # Interactive PHP shell
-
-# Cache & Config
-php artisan cache:clear          # Clear application cache
-php artisan config:cache         # Cache config
-php artisan view:cache           # Cache views
-
-# Search (Typesense)
-php artisan scout:import         # Import models to Typesense
-php artisan scout:flush          # Flush Typesense index
-
-# Backup
-php artisan backup:run           # Run backup
-php artisan backup:list          # List backups
-
-# Development
-php artisan serve                # Start dev server
-php artisan make:model Name      # Create new model
-php artisan make:controller NameController   # Create controller
-php artisan make:migration create_table      # Create migration
-```
-
----
-
-## 📝 NPM Scripts
-
-```bash
-# Development
-npm run dev              # Start Vite dev server (hot reload)
-npm run build            # Build for production
-npm run lint             # Run ESLint for code quality
-npm run format           # Format code dengan Prettier
-```
-
----
-
-## 🌍 Environment Variables (.env)
-
-Beberapa environment variables penting:
+Buat database MySQL atau MariaDB, misalnya `diseminasi_pkl_65`, lalu sesuaikan `.env`:
 
 ```env
-# App
 APP_NAME="Diseminasi Riset"
 APP_ENV=local
-APP_KEY=
 APP_DEBUG=true
-APP_URL=http://localhost:8000
+APP_URL=http://127.0.0.1:8000
 
-# Database
-DB_CONNECTION=sqlite
-DB_DATABASE=/path/to/database.sqlite
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=diseminasi_pkl_65
+DB_USERNAME=root
+DB_PASSWORD=
 
-# Fortify
-FORTIFY_GUARD=web
-FORTIFY_HOME=/dashboard
-
-# Typesense (Search)
-TYPESENSE_HOST=localhost
-TYPESENSE_PORT=8108
-TYPESENSE_PROTOCOL=http
-TYPESENSE_API_KEY=xyz
-
-# Algolia (Alternative Search)
-ALGOLIA_APP_ID=
-ALGOLIA_SECRET=
-
-# Email
-MAIL_MAILER=log
-MAIL_FROM_ADDRESS=noreply@example.com
-
-# File Upload
+SESSION_DRIVER=database
+CACHE_STORE=database
+QUEUE_CONNECTION=database
 FILESYSTEM_DISK=local
 ```
 
----
+Seluruh koneksi database, sesi, cache, dan queue menggunakan konfigurasi yang ada pada `.env`.
 
-## 📚 Dokumentasi Tambahan
+### 6. Jalankan migrasi dan seeder
 
-- **Panduan Choropleth**: Lihat [CHOROPLETH_GUIDE.md](CHOROPLETH_GUIDE.md)
-- **Contributing**: Lihat [CONTRIBUTING.md](CONTRIBUTING.md)
-- **License**: [LICENSE.md](LICENSE.md)
-- **Security**: [SECURITY.md](SECURITY.md)
+```powershell
+php artisan migrate
+php artisan db:seed
+```
 
----
+Untuk membangun database dari awal pada lingkungan pengembangan:
 
-## 🧪 Testing
+```powershell
+php artisan migrate:fresh --seed
+```
 
-Aplikasi menggunakan **Pest** dan **PHPUnit** untuk testing:
+Perintah tersebut menghapus seluruh data database. Jangan jalankan pada database produksi.
 
-```bash
-# Run tests
+### 7. Jalankan aplikasi
+
+Buka dua terminal.
+
+Terminal 1:
+
+```powershell
+php artisan serve
+```
+
+Terminal 2:
+
+```powershell
+npm run dev
+```
+
+Buka `http://127.0.0.1:8000`.
+
+## Akun Pengembangan dari Seeder
+
+Seluruh akun seed menggunakan password `password`.
+
+| Email | Role | Riset |
+|---|---|---|
+| `admin@admin.com` | Super Admin | Semua riset |
+| `riset1@gmail.com` | Riset User | Riset I: Ekonomi |
+| `riset2@gmail.com` | Riset User | Riset II: Kependudukan |
+| `riset5@gmail.com` | Riset User | Riset V: Big Data |
+
+Akun tersebut hanya untuk pengembangan lokal. Sebelum deployment, ubah atau hapus akun seed dan password default.
+
+Urutan seeder didefinisikan di `database/seeders/DatabaseSeeder.php`:
+
+1. RoleSeeder
+2. SettingSeeder
+3. PermissionRoleSeeder
+4. VisualizationTypeSeeder
+5. RisetVisualizationSeeder
+6. UserSeeder
+
+## Struktur Penting
+
+```text
+app/
+├── Actions/Fortify/       Implementasi autentikasi dan profile Fortify
+├── Http/Controllers/      Request handler untuk halaman dan dashboard
+├── Models/                Eloquent model dan relasi
+├── Services/              Business service
+└── Traits/                Trait reusable
+
+routes/
+├── web.php                Route halaman, autentikasi, dashboard, dan admin
+├── api.php                Belum memiliki route API khusus
+└── console.php            Artisan/console route
+
+resources/
+├── js/app.js              Entry Vue dan resolusi halaman Inertia
+├── js/Pages/              Halaman Vue
+├── js/Components/         Komponen reuse, termasuk chart dan leaflet
+├── js/Layouts/            Layout halaman
+└── css/app.css            Entry Tailwind dan CSS global
+
+database/
+├── migrations/            Skema tabel
+├── seeders/               Data awal, role, riset, dan visualisasi
+└── factories/             Factory data test
+
+public/
+├── geojson/               Data geografi untuk peta
+├── sample-data/           Contoh data
+└── build/                 Asset produksi hasil `npm run build`
+
+tests/
+├── Feature/               Pengujian perilaku aplikasi
+└── Unit/                  Pengujian unit
+```
+
+## Route dan Modul
+
+Route publik didefinisikan di `routes/web.php`:
+
+- `/` menampilkan halaman beranda.
+- `/hasil-riset` menampilkan hasil riset dan visualisasi.
+- `/dokumen` menampilkan dokumen penelitian.
+
+Route dashboard dan admin membutuhkan autentikasi serta role `Super Admin` atau `Riset User`:
+
+- `/dashboard` menampilkan ringkasan diseminasi.
+- `/admin/data` mengelola visualisasi dan topik.
+- `/admin/history` menampilkan history aktivitas.
+- `/admin/dashboard/...` menangani upload dan operasi data visualisasi.
+- `/user/account` menampilkan halaman akun pengguna.
+
+Aturan otorisasi juga diterapkan secara langsung pada controller. Pengguna `Riset User` tidak dapat mengedit atau memperbarui visualisasi milik riset lain meskipun memiliki route yang sesuai.
+
+## Komponen dan Data Visualisasi
+
+Komponen utama Vue berada di `resources/js/Components/Charts/`:
+
+- `ApexBarChart.vue`
+- `ApexLineChart.vue`
+- `ApexAreaChart.vue`
+- `ApexPieChart.vue`
+- `ApexDonutChart.vue`
+- `ApexHistogramChart.vue`
+- `ApexBoxPlotChart.vue`
+- `ApexPopulationPyramidChart.vue`
+- `LeafletMap.vue`
+- Komponen chart lain sesuai jenis pada `VisualizationTypeSeeder`
+
+Pemetaan halaman Inertia dilakukan secara dinamis oleh `resources/js/app.js`. Nama halaman yang dikirim dari controller harus sama dengan path relatif di `resources/js/Pages/`, misalnya `Dashboard` -> `resources/js/Pages/Dashboard.vue`.
+
+Model data utama:
+
+- `Riset`
+- `Topic`
+- `Visualization`
+- `VisualizationType`
+- `Document`
+- `Setting`
+- `LoginHistory`
+
+Model `Visualization` menyimpan `chart_data` dan `chart_options` sebagai array JSON. Saat menambah tipe grafik baru, sinkronkan perubahan pada:
+
+1. Seeder atau migration data tipe visualisasi.
+2. Model dan controller yang menerima input grafik.
+3. Komponen chart Vue.
+4. Komponen pemilih tipe pada halaman admin.
+
+## Pengembangan Frontend
+
+Perintah yang tersedia:
+
+```powershell
+npm run dev
+npm run build
+npm run lint
+npm run format
+```
+
+Gunakan alias `@` untuk mengakses direktori `resources/js`, misalnya:
+
+```js
+import ChartWidget from '@/Components/Widgets/ChartWidget.vue'
+```
+
+Asset produksi dibangun ke `public/build/`.
+
+## Pengembangan Backend
+
+Setelah mengubah struktur database:
+
+```powershell
+php artisan make:migration nama_perubahan
+php artisan migrate
+```
+
+Setelah membuat kode baru:
+
+```powershell
+php artisan make:model NamaModel -m
+php artisan make:controller NamaController
+php artisan make:seeder NamaSeeder
+```
+
+Untuk memeriksa route:
+
+```powershell
+php artisan route:list
+php artisan route:list --path=admin
+```
+
+Untuk membuka terminal Laravel:
+
+```powershell
+php artisan tinker
+```
+
+## Testing
+
+Pengujian menggunakan Pest dan PHPUnit:
+
+```powershell
 ./vendor/bin/pest
+```
 
-# Run specific test file
-./vendor/bin/pest tests/Feature/DashboardTest.php
+Menjalankan satu file:
 
-# Run with coverage
+```powershell
+./vendor/bin/pest tests/Feature/AdminSettingControllerTest.php
+```
+
+Menjalankan test dan coverage:
+
+```powershell
 ./vendor/bin/pest --coverage
 ```
 
----
+Tambahkan test Feature untuk route/controller yang mengubah database atau autentikasi. Tambahkan test Unit untuk logika murni yang tidak bergantung pada request HTTP.
 
-## 📦 Deployment
+## Konfigurasi Tambahan
 
-### Build untuk Production
-```bash
-# Frontend
-npm run build
+Typesense tersedia sebagai adapter pencarian dan dapat dikonfigurasi melalui `.env`:
 
-# Clear cache
-php artisan optimize
-
-# Backup database
-php artisan backup:run
+```env
+SCOUT_DRIVER=typesense
+TYPESENSE_API_KEY=
+TYPESENSE_HOST=localhost
+TYPESENSE_PORT=8108
+TYPESENSE_PROTOCOL=http
+TYPESENSE_SEARCH_ONLY_KEY=
 ```
 
-### Environment untuk Production
+Untuk peta choropleth, data geografi disimpan di `public/geojson/` dan contoh file dapat ditemukan di `public/sample-data/`.
+
+## Build Produksi
+
+```powershell
+npm run build
+php artisan optimize
+php artisan config:cache
+php artisan route:cache
+php artisan view:cache
+```
+
+Pastikan konfigurasi production memiliki:
+
 ```env
 APP_ENV=production
 APP_DEBUG=false
-APP_URL=https://yourdomain.com
+APP_URL=https://domain-aplikasi.example
 ```
 
----
+Gunakan kredensial database production yang terpisah, aktifkan HTTPS, dan jangan commit file `.env`.
 
-## 🤝 Kontribusi
+## Troubleshooting
 
-Untuk berkontribusi pada project ini:
-1. Fork repository
-2. Buat feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push ke branch (`git push origin feature/AmazingFeature`)
-5. Buat Pull Request
+### Port Laravel sudah digunakan
 
-Lihat [CONTRIBUTING.md](CONTRIBUTING.md) untuk detail lebih lanjut.
-
----
-
-
-## 🆘 Troubleshooting
-
-### Port sudah terpakai
-```bash
+```powershell
 php artisan serve --port=8001
 ```
 
-### Build assets gagal
-```bash
-npm run dev
-# Jika masih error, coba:
-rm -rf node_modules
+Sesuaikan `APP_URL` dan URL Vite bila perlu.
+
+### Cache atau konfigurasi lama
+
+```powershell
+php artisan optimize:clear
+```
+
+Atau jalankan perintah individual:
+
+```powershell
+php artisan cache:clear
+php artisan config:clear
+php artisan route:clear
+php artisan view:clear
+```
+
+### Dependency frontend bermasalah
+
+Hapus folder dependency secara terarah, pasang ulang, lalu jalankan ulang Vite:
+
+```powershell
+Remove-Item -Recurse -Force node_modules
 npm install
 npm run dev
 ```
 
-### Database error
-```bash
+### Database perlu di-reset saat pengembangan
+
+```powershell
 php artisan migrate:fresh --seed
 ```
 
-### Cache issues
-```bash
-php artisan cache:clear
-php artisan view:clear
-php artisan config:clear
-```
-
----
-
-## 📞 Support
-
-Untuk pertanyaan atau masalah, hubungi tim development atau buat issue di repository.
-
----
-
-**Last Updated**: December 2025
-**Version**: 1.0
-**Author**: PKL-65 Team
+Gunakan hanya pada database lokal atau database yang boleh dihapus.

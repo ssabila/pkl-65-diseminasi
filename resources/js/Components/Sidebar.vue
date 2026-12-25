@@ -118,7 +118,6 @@ onMounted(() => {
                                 @click="closeSidebar"
                                 :class="[
                                     'flex items-center px-4 py-2 text-sm font-medium rounded-lg transition-all duration-300 w-full shadow-sm',
-                                    // REVISI: Text aktif pakai warna orange solid (#E87A3E)
                                     String(topic.id) === String(selectedTopicId)
                                         ? 'bg-white text-[#E87A3E] shadow-md translate-x-1 font-bold'
                                         : 'text-white/80 hover:text-white hover:bg-white/10 hover:translate-x-1'
@@ -144,7 +143,6 @@ onMounted(() => {
                             @click="closeSidebar"
                             :class="[
                                 'flex items-center px-4 py-2.5 text-sm font-medium rounded-lg transition-all w-full',
-                                // REVISI: Text aktif pakai #E87A3E
                                 activePage === 'dokumen'
                                     ? 'bg-white text-[#E87A3E] shadow-md translate-x-1 font-bold'
                                     : 'text-white hover:bg-white/10 hover:translate-x-1'

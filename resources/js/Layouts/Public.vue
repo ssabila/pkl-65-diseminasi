@@ -57,7 +57,7 @@ onMounted(() => {
 
 <template>
     <div class="min-h-screen bg-[var(--color-bg)]" role="document">
-        <!-- Mobile Sidebar Overlay -->
+        
         <div
             v-if="isSidebarOpen && isMobile()"
             class="fixed inset-0 bg-black/30 z-30"
@@ -67,7 +67,7 @@ onMounted(() => {
             aria-hidden="true"
             @click.stop="closeSidebar"></div>
 
-        <!-- Main Sidebar Navigation -->
+        
         <NavSidebarDesktop
             data-sidebar
             role="navigation"
@@ -89,7 +89,7 @@ onMounted(() => {
                     <section
                         class="flex items-center gap-4"
                         aria-label="Site logo and menu controls">
-                        <!-- Logo -->
+                        
                         <Link
                             href="/"
                             class="text-xl font-semibold text-[var(--color-text)] flex items-center"
@@ -100,7 +100,7 @@ onMounted(() => {
                                 alt="Logo" />
                         </Link>
 
-                        <!-- Mobile Menu Toggle -->
+                        
                         <button
                             type="button"
                             data-menu-button
@@ -126,7 +126,7 @@ onMounted(() => {
                     <section
                         class="flex flex-1 items-center justify-end gap-4"
                         aria-label="Site controls">
-                        <!-- Theme Toggle Disabled - Light Mode Only -->
+                        
 
                         <Link
                             href="/login"
@@ -138,7 +138,7 @@ onMounted(() => {
                 </nav>
             </header>
 
-            <!-- Main Content -->
+            
             <main
                 role="main"
                 class="flex-1 transition-all duration-200"

@@ -10,7 +10,7 @@ use Spatie\Permission\Models\Permission;
 uses(RefreshDatabase::class);
 
 beforeEach(function () {
-    // Create permission
+    
     Permission::firstOrCreate(['name' => 'manage-settings']);
 
     $this->adminUser = User::factory()->create();
@@ -71,7 +71,7 @@ test('it allows admin to update settings', function () {
 });
 
 test('it allows admin to toggle settings individually', function () {
-    // Update password_expiry only
+    
     $this->actingAs($this->adminUser)
         ->withSession(['_token' => $this->testToken])
         ->post(route('admin.setting.update'), [
@@ -87,7 +87,7 @@ test('it allows admin to toggle settings individually', function () {
         'two_factor_authentication' => false,
     ]);
 
-    // Update two_factor_authentication only
+    
     $this->actingAs($this->adminUser)
         ->withSession(['_token' => $this->testToken])
         ->post(route('admin.setting.update'), [

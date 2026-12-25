@@ -1,4 +1,4 @@
-/* Base */
+
 
 body,
 body *:not(html):not(style):not(br):not(tr):not(code) {
@@ -35,7 +35,7 @@ a img {
     border: none;
 }
 
-/* Typography */
+
 
 h1 {
     color: #3d4852;
@@ -74,7 +74,7 @@ img {
     max-width: 100%;
 }
 
-/* Layout */
+
 
 .wrapper {
     -premailer-cellpadding: 0;
@@ -95,7 +95,7 @@ img {
     width: 100%;
 }
 
-/* Header */
+
 
 .header {
     padding: 25px 0;
@@ -109,7 +109,7 @@ img {
     text-decoration: none;
 }
 
-/* Logo */
+
 
 .logo {
     height: 75px;
@@ -117,7 +117,7 @@ img {
     width: 75px;
 }
 
-/* Body */
+
 
 .body {
     -premailer-cellpadding: 0;
@@ -149,7 +149,7 @@ img {
     word-break: break-all;
 }
 
-/* Subcopy */
+
 
 .subcopy {
     border-top: 1px solid #e8e5ef;
@@ -161,7 +161,7 @@ img {
     font-size: 14px;
 }
 
-/* Footer */
+
 
 .footer {
     -premailer-cellpadding: 0;
@@ -184,7 +184,7 @@ img {
     text-decoration: underline;
 }
 
-/* Tables */
+
 
 .table table {
     -premailer-cellpadding: 0;
@@ -213,7 +213,7 @@ img {
     padding: 32px;
 }
 
-/* Buttons */
+
 
 .action {
     -premailer-cellpadding: 0;
@@ -262,7 +262,7 @@ img {
     border-top: 8px solid #e53e3e;
 }
 
-/* Panels */
+
 
 .panel {
     border-left: #2d3748 solid 4px;
@@ -288,7 +288,7 @@ img {
     padding-bottom: 0;
 }
 
-/* Utilities */
+
 
 .break-all {
     word-break: break-all;

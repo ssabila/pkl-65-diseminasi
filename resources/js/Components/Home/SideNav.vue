@@ -18,7 +18,6 @@ let observer = null;
 const scrollToSection = (id) => {
     const element = document.getElementById(id);
     if (element) {
-        // Scroll dengan sedikit offset agar tidak tertutup header fixed (jika ada)
         const yOffset = -80; 
         const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
         window.scrollTo({top: y, behavior: 'smooth'});
@@ -26,13 +25,13 @@ const scrollToSection = (id) => {
 };
 
 onMounted(() => {
-    // KONFIGURASI BARU YANG LEBIH AKURAT
+    
     const observerOptions = {
         root: null,
-        // rootMargin: '-45% 0px -45% 0px' artinya:
-        // "Abaikan 45% layar bagian atas" dan "Abaikan 45% layar bagian bawah".
-        // Jadi area deteksi hanyalah GARIS TIPIS (10%) di tengah-tengah layar.
-        // Begitu elemen menyentuh garis tengah ini, dia langsung dianggap aktif.
+        
+        
+        
+        
         rootMargin: '-45% 0px -45% 0px', 
         threshold: 0
     };

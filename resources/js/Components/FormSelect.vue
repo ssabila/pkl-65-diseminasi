@@ -215,12 +215,12 @@ onBeforeUnmount(() => {
 
 <template>
     <fieldset ref="selectRef" class="mb-4 relative">
-        <!-- Label -->
+        
         <label :for="inputId" class="block text-sm font-semibold text-black mb-1">
             {{ label }} <span v-if="required" class="text-red-600">*</span>
         </label>
 
-        <!-- Select Box -->
+        
         <div class="relative" @click.stop="toggleDropdown">
             <input
                 :id="inputId"
@@ -234,7 +234,7 @@ onBeforeUnmount(() => {
                 @keydown="handleKeydown"
             />
 
-            <!-- Clear button -->
+            
             <button
                 v-if="modelValue && !disabled"
                 type="button"
@@ -244,7 +244,7 @@ onBeforeUnmount(() => {
                 ×
             </button>
 
-            <!-- Arrow -->
+            
             <svg class="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 text-gray-700"
                  :class="{ 'rotate-180': isOpen }"
                  fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -253,13 +253,13 @@ onBeforeUnmount(() => {
             </svg>
         </div>
 
-        <!-- Dropdown -->
+        
         <section
             v-show="isOpen"
             class="absolute z-50 w-full mt-1 bg-white border border-[#D1D5DC] rounded-xl shadow-lg overflow-hidden max-h-[250px] flex flex-col"
             :class="dropdownPosition === 'top' ? 'bottom-full mb-2' : 'top-full mt-2'"
         >
-            <!-- Search Box -->
+            
             <div class="p-2 border-b border-[#D1D5DC] bg-[#F8F8F8]">
                 <input
                     v-model="searchQuery"
@@ -270,7 +270,7 @@ onBeforeUnmount(() => {
                 />
             </div>
 
-            <!-- Options -->
+            
             <ul class="overflow-y-auto text-sm">
                 <li
                     v-if="loading"
@@ -303,7 +303,7 @@ onBeforeUnmount(() => {
             </ul>
         </section>
 
-        <!-- Error -->
+        
         <p v-if="error" class="mt-1 text-xs text-red-600">
             {{ error }}
         </p>

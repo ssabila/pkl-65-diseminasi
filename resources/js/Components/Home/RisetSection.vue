@@ -3,7 +3,7 @@ import { onMounted, ref } from 'vue';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
 
-// --- DATA RISET (5 ITEM) ---
+
 const risetsStatis = [
     {
         id: 1,
@@ -37,7 +37,7 @@ const risetsStatis = [
     }
 ];
 
-// Path Aset
+
 const assets = {
     bgSilhouette: '/images/assets/landmark-prambanan-siluet.svg', 
     wayangKiri: '/images/assets/Gundatala_3 1.png',
@@ -52,10 +52,10 @@ const colors = {
     bgCream: '#FFFBDF',
 };
 
-// --- LOGIKA SLIDER ---
+
 const scrollContainer = ref(null);
 
-// Geser sesuai lebar kartu (kira-kira 1/3 layar)
+
 const scrollLeft = () => {
     if (scrollContainer.value) {
         const scrollAmount = scrollContainer.value.clientWidth / (window.innerWidth >= 1024 ? 3 : 1);

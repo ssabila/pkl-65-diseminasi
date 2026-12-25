@@ -12,9 +12,9 @@ class DatabaseSeeder extends Seeder
         RoleSeeder::class,
         SettingSeeder::class,
         PermissionRoleSeeder::class,
-        VisualizationTypeSeeder::class, // ← WAJIB sebelum Riset
-        RisetVisualizationSeeder::class, // ← Buat riset dulu
-        UserSeeder::class, // ← Baru buat user dengan riset_id
+        VisualizationTypeSeeder::class,
+        RisetVisualizationSeeder::class,
+        UserSeeder::class,
     ]);
 }
 

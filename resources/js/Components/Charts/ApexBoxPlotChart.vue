@@ -12,7 +12,7 @@ const props = defineProps({
 const chartRef = ref(null);
 const chartKey = ref(0);
 
-// Check if data has outliers
+
 const hasOutliers = computed(() => {
     const datasets = props.chartData?.datasets || [];
     return datasets.some(d => d.type === 'scatter');
@@ -32,7 +32,7 @@ const chartOptions = computed(() => ({
         redrawOnParentResize: true,
         redrawOnWindowResize: true
     },
-    colors: [props.colors[0] || '#ef874b', props.colors[1] || '#50829b', '#e74c3c'], // Third color for outliers
+    colors: [props.colors[0] || '#ef874b', props.colors[1] || '#50829b', '#e74c3c'], 
     plotOptions: {
         boxPlot: {
             colors: {
@@ -45,7 +45,7 @@ const chartOptions = computed(() => ({
         colors: ['#1e293b']
     },
     markers: {
-        size: hasOutliers.value ? [0, 6] : [0], // No markers for boxplot, circle for scatter outliers
+        size: hasOutliers.value ? [0, 6] : [0], 
         colors: ['transparent', '#e74c3c'],
         strokeColors: ['transparent', '#c0392b'],
         strokeWidth: 2,
@@ -98,7 +98,7 @@ const chartOptions = computed(() => ({
         shared: false,
         intersect: true,
         custom: function({ series, seriesIndex, dataPointIndex, w }) {
-            // Add null checks to prevent errors
+            
             if (!w?.config?.series?.[seriesIndex]) {
                 return undefined;
             }
@@ -106,42 +106,42 @@ const chartOptions = computed(() => ({
             const seriesData = w.config.series[seriesIndex];
             const dataPoint = seriesData?.data?.[dataPointIndex];
             
-            // If no data point, let ApexCharts handle default tooltip
+            
             if (!dataPoint) {
                 return undefined;
             }
             
-            // Check if this is an outlier (scatter series)
+            
             if (seriesData.type === 'scatter' || seriesData.name === 'Outliers') {
                 return `
                     <div class="px-3 py-2 bg-white shadow-lg rounded-lg border">
-                        <div class="font-semibold text-red-600">⚠️ Outlier</div>
+                        <div class="font-semibold text-red-600">Outlier</div>
                         <div class="text-sm text-gray-600">Kelompok: <strong>${dataPoint.x || ''}</strong></div>
                         <div class="text-sm text-gray-600">Nilai: <strong class="text-red-600">${dataPoint.y || 0}</strong></div>
                     </div>
                 `;
             }
             
-            // Default boxplot tooltip - handled by ApexCharts
+            
             return undefined;
         }
     }
 }));
 
-// Transform series data - handle both boxPlot and scatter (outliers) series
+
 const series = computed(() => {
     const datasets = props.chartData?.datasets || [];
     
     const transformedSeries = datasets.map(dataset => {
         if (dataset.type === 'scatter') {
-            // Outliers series - keep type for ApexCharts to render as scatter
+            
             return {
                 type: 'scatter',
                 name: dataset.name || 'Outliers',
                 data: dataset.data || []
             };
         } else {
-            // BoxPlot series - remove type property
+            
             return {
                 type: 'boxPlot',
                 name: dataset.name || 'Box Plot',
@@ -153,7 +153,7 @@ const series = computed(() => {
     return transformedSeries;
 });
 
-// Force chart redraw - this fixes the ApexCharts rendering issue
+
 const forceChartRedraw = async () => {
     if (!chartRef.value?.chart) return;
     
@@ -166,7 +166,7 @@ const forceChartRedraw = async () => {
         if (transformedData.length > 0 && transformedData[0].data.length > 0) {
             chart.updateSeries(transformedData, true);
             
-            // Trigger window resize to force ApexCharts to recalculate dimensions
+            
             setTimeout(() => {
                 window.dispatchEvent(new Event('resize'));
             }, 50);
@@ -176,24 +176,24 @@ const forceChartRedraw = async () => {
     }
 };
 
-// Force chart update after data changes
+
 watch(() => props.chartData, async (newData) => {
     if (newData?.datasets?.length > 0) {
         await nextTick();
-        // Force chart key change to trigger re-render
+        
         chartKey.value++;
         
-        // Multiple redraw attempts with increasing delays
+        
         setTimeout(forceChartRedraw, 100);
         setTimeout(forceChartRedraw, 300);
     }
 }, { deep: true });
 
-// Force update on mount with multiple attempts
+
 onMounted(async () => {
     await nextTick();
     
-    // Multiple redraw attempts to ensure chart renders
+    
     const delays = [100, 200, 400, 600];
     delays.forEach(delay => {
         setTimeout(forceChartRedraw, delay);
@@ -228,12 +228,12 @@ defineExpose({ downloadChart });
 </template>
 
 <style>
-/* Force box plot elements to be visible */
+
 .apexcharts-boxPlot-area {
     fill-opacity: 1 !important;
 }
 
-/* Style for outlier points */
+
 .apexcharts-scatter-series .apexcharts-marker {
     stroke-width: 2px !important;
 }

@@ -1,4 +1,4 @@
-/* Modern DataTable Styling */
+
 .datatable-card {
     background-color: white;
     border-radius: 0.75rem;
@@ -6,7 +6,7 @@
     padding: 1.5rem;
 }
 
-/* Table Container */
+
 .datatable-modern {
     width: 100%;
     border-collapse: separate;
@@ -14,7 +14,7 @@
     margin: 0;
 }
 
-/* Header Styling */
+
 .datatable-modern thead th {
     background-color: #f8fafc;
     color: #334155;
@@ -26,7 +26,7 @@
     transition: background-color 0.2s;
 }
 
-/* Sorting Icons */
+
 .datatable-modern thead th.sorting:after,
 .datatable-modern thead th.sorting_asc:after,
 .datatable-modern thead th.sorting_desc:after {
@@ -34,7 +34,7 @@
     margin-left: 0.5rem;
 }
 
-/* Body Styling */
+
 .datatable-modern tbody td {
     padding: 1rem 1.5rem;
     border-bottom: 1px solid #e2e8f0;
@@ -42,12 +42,12 @@
     font-size: 0.875rem;
 }
 
-/* Row Hover Effect */
+
 .datatable-modern tbody tr:hover {
     background-color: #f8fafc;
 }
 
-/* Search Input */
+
 .dataTables_filter input {
     border: 1px solid #e2e8f0;
     border-radius: 0.5rem;
@@ -62,7 +62,7 @@
     box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
 }
 
-/* Length Selection */
+
 .dataTables_length select {
     border: 1px solid #e2e8f0;
     border-radius: 0.5rem;
@@ -76,7 +76,7 @@
     background-size: 1.5em 1.5em;
 }
 
-/* Pagination Buttons */
+
 .dataTables_paginate {
     margin-top: 1rem;
 }
@@ -107,14 +107,14 @@
     cursor: not-allowed;
 }
 
-/* Info Text */
+
 .dataTables_info {
     color: #64748b;
     font-size: 0.875rem;
     margin-top: 1rem;
 }
 
-/* Processing Message */
+
 .dataTables_processing {
     background-color: rgba(255, 255, 255, 0.9);
     border-radius: 0.5rem;
@@ -122,7 +122,7 @@
     padding: 1rem;
 }
 
-/* Responsive Design */
+
 @media (max-width: 768px) {
     .dataTables_wrapper {
         padding: 0;

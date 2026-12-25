@@ -53,13 +53,13 @@ onMounted(() => {
 <template>
     <figure class="flex justify-center items-center m-0 p-0">
         <picture v-if="(logoUrl && !hasError) || (darkLogoUrl && !hasDarkError)">
-            <!-- Dark mode logo -->
+            
             <source
                 v-if="darkLogoUrl && !hasDarkError"
                 :srcset="darkLogoUrl"
                 media="(prefers-color-scheme: dark)" />
 
-            <!-- Light mode logo -->
+            
             <img
                 v-if="logoUrl && !hasError"
                 :src="logoUrl"
@@ -69,7 +69,7 @@ onMounted(() => {
                 @error="handleError" />
         </picture>
 
-        <!-- Fallback -->
+        
         <h1 v-else class="text-3xl font-extrabold text-gray-800 dark:text-white text-center">
             {{ page.props.personalisation?.app_name || 'PKL 65' }}
         </h1>

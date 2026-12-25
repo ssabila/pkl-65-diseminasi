@@ -30,7 +30,7 @@ const colors = {
 
 onMounted(() => {
     AOS.init({
-        duration: 600, // Dipercepat lagi biar makin snappy
+        duration: 600, 
         once: false, 
         mirror: true, 
         easing: 'ease-out',

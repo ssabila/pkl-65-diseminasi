@@ -8,7 +8,7 @@ const props = defineProps({
     },
     type: {
         type: String,
-        default: 'success' // success, error, warning, info
+        default: 'success' 
     },
     title: {
         type: String,
@@ -105,20 +105,20 @@ const getButtonColor = () => {
                         class="bg-white rounded-3xl shadow-2xl max-w-md w-full p-8 transform animate-bounce-in"
                     >
                         <div class="text-center">
-                            <!-- Icon with pulse animation -->
+                            
                             <div class="mb-6 relative inline-block animate-scale-in" v-html="getIcon()"></div>
 
-                            <!-- Title with slide animation -->
+                            
                             <h3 class="text-2xl font-bold text-gray-900 mb-3 animate-slide-up">
                                 {{ title }}
                             </h3>
 
-                            <!-- Message with delayed slide animation -->
+                            
                             <p v-if="message" class="text-gray-600 mb-6 animate-slide-up animation-delay-100">
                                 {{ message }}
                             </p>
 
-                            <!-- Button with delayed fade animation -->
+                            
                             <button
                                 @click="handleClose"
                                 :class="getButtonColor()"
@@ -214,7 +214,7 @@ const getButtonColor = () => {
     animation-fill-mode: forwards;
 }
 
-/* Icon pulse effect */
+
 :deep(svg) {
     animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }

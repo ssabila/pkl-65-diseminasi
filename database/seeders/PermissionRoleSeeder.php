@@ -19,32 +19,32 @@ class PermissionRoleSeeder extends Seeder
     private function createPermissions(): array
     {
         $permissionData = [
-            // User Management
+            
             'manage-users' => 'Manage user accounts',
             'view-users' => 'View user accounts',
             'edit-profile' => 'Edit own profile',
             'ban-users' => 'Ban/suspend user accounts',
             
-            // System
+            
             'access-dashboard' => 'Access admin dashboard',
             'manage-settings' => 'Manage system settings',
             'manage-security-settings' => 'Manage system security settings',
             
-            // Audit & Monitoring
+            
             'view-audits' => 'View system audit logs',
             
-            // Backup Management
+            
             'manage-backups' => 'Create and manage system backups',
               
-            // Personalization
+            
             'manage-personalization' => 'Manage system appearance and branding',
             
-            // Roles & Permissions
+            
             'manage-roles' => 'Manage user roles',
             'manage-permissions' => 'Manage user permissions',
             'view-permissions-roles' => 'View permissions and roles',
             
-            // Login History
+            
             'view-login-history' => 'View user login history',
         ];
         
@@ -84,15 +84,15 @@ class PermissionRoleSeeder extends Seeder
     
     private function assignPermissions(array $roles, array $permissions): void
     {
-        // Superuser gets all permissions
+        
         $roles['superuser']->syncPermissions(array_values($permissions));
         
-        // Regular user permissions
+        
         $roles['user']->syncPermissions([
             $permissions['edit-profile'],
         ]);
         
-        // Riset User permissions - can access dashboard and edit profile
+        
         $roles['Riset User']->syncPermissions([
             $permissions['access-dashboard'],
             $permissions['edit-profile'],

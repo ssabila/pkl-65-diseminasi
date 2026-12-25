@@ -18,7 +18,7 @@ let geojsonLayer = null
 
 const mapId = computed(() => `map-${Math.random().toString(36).substring(2, 9)}`)
 
-// Reactive data for variable selection and visualization
+
 const selectedVar = ref(null)
 const availableVariables = ref([])
 const currentData = ref(null)
@@ -45,16 +45,16 @@ const initializeMap = () => {
     
     if (!mapContainer.value) return
 
-    // Initialize map centered on DI Yogyakarta
+    
     map = L.map(mapContainer.value).setView([-7.7956, 110.3695], 9)
 
-    // Add OpenStreetMap tiles
+    
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '© OpenStreetMap contributors',
         maxZoom: 18
     }).addTo(map)
 
-    // Load data based on chart data
+    
     if (props.chartData) {
         loadMapData()
     }
@@ -75,14 +75,14 @@ const loadMapData = () => {
         console.log('Point data:', data.pointData)
     }
 
-    // Handle data from Excel upload (original system)
-    // Data format: [{ lat: x, lng: y, density: z }, ...]
+    
+    
     if (Array.isArray(data) && data.length > 0 && data[0].lat && data[0].lng) {
         addHeatmapLayer(data)
         return
     }
 
-    // Handle standard chart data format (convert to point markers)
+    
     if (data && data.labels && data.datasets && data.datasets[0]) {
         const pointData = data.labels.map((label, index) => ({
             name: label,
@@ -94,17 +94,17 @@ const loadMapData = () => {
         return
     }
 
-    // Handle heatmap data (array of {lat, lng, density})
+    
     if (data.heatmapData && Array.isArray(data.heatmapData)) {
         addHeatmapLayer(data.heatmapData)
     }
 
-    // Handle choropleth data (administrative boundaries with values)
+    
     if (data.choroplethData && data.geojson) {
         addChoroplethLayer(data.geojson, data.choroplethData)
     }
 
-    // Handle saved choropleth data with regions structure
+    
     if (data.regions && data.geojson && data.selectedVariable) {
         console.log('Rendering saved choropleth with regions structure')
         addChoroplethWithGeojson(data.geojson, data.regions, data.selectedVariable)
@@ -114,22 +114,22 @@ const loadMapData = () => {
         return
     }
 
-    // Handle point data (markers) - including choropleth point data
+    
     if (data.pointData && Array.isArray(data.pointData)) {
         addPointMarkers(data.pointData)
     }
 
-    // Handle choropleth data with GeoJSON if available
+    
     if (data.geojson && data.pointData) {
         addChoroplethWithGeojson(data.geojson, data.pointData, data.selectedVariable)
         return
     }
     
-    // Handle choropleth data with async GeoJSON loading
+    
     if (data.pointData && data.loadGeojson && typeof data.loadGeojson === 'function') {
         console.log('Loading GeoJSON asynchronously...')
         
-        // Initialize variables and data
+        
         currentData.value = data
         availableVariables.value = data.variables || []
         selectedVar.value = data.selectedVariable || availableVariables.value[0]
@@ -138,7 +138,7 @@ const loadMapData = () => {
             if (geojson) {
                 console.log('GeoJSON loaded successfully:', geojson)
                 
-                // Initial render with first variable
+                
                 const initialValueMap = {}
                 const initialValues = []
                 
@@ -156,7 +156,7 @@ const loadMapData = () => {
                 
                 addChoroplethWithGeojson(geojson, data.pointData, selectedVar.value, initialValueMap)
                 
-                // Initialize legend and interpretation from database
+                
                 currentValues.value = initialValues
                 legendItems.value = generateLegend(initialValues)
                 interpretation.value = generateInterpretation(selectedVar.value, initialValues)
@@ -173,7 +173,7 @@ const loadMapData = () => {
         return
     }
     
-    // Handle choropleth data without GeoJSON (fallback to markers)
+    
     if (data.pointData && Array.isArray(data.pointData) && data.selectedVariable) {
         console.log('Rendering choropleth as point markers')
         addPointMarkers(data.pointData)
@@ -181,7 +181,7 @@ const loadMapData = () => {
     }
 }
 
-// Format variable names for display
+
 const formatVariableName = (variable) => {
     const names = {
         'population': 'Populasi',
@@ -195,7 +195,7 @@ const formatVariableName = (variable) => {
     return names[variable] || variable.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase())
 }
 
-// Generate interpretation based on data
+
 const generateInterpretation = (variable, values) => {
     if (!values || values.length === 0) return ''
     
@@ -214,7 +214,7 @@ const generateInterpretation = (variable, values) => {
     return interpretations[variable] || `Nilai tertinggi: ${max.toLocaleString()}, terendah: ${min.toLocaleString()}, rata-rata: ${Math.round(avg).toLocaleString()}`
 }
 
-// Generate legend items
+
 const generateLegend = (values) => {
     if (!values || values.length === 0) return []
     
@@ -235,7 +235,7 @@ const generateLegend = (values) => {
     ]
 }
 
-// Update visualization when variable changes
+
 const updateVisualization = () => {
     if (!currentData.value || !selectedVar.value) return
     
@@ -258,7 +258,7 @@ const updateVisualization = () => {
     interpretation.value = generateInterpretation(selectedVar.value, values)
     showLegend.value = true
     
-    // Re-render the choropleth with new data
+    
     if (data.loadGeojson && typeof data.loadGeojson === 'function') {
         data.loadGeojson().then(geojson => {
             if (geojson) {
@@ -270,7 +270,7 @@ const updateVisualization = () => {
     }
 }
 
-// Helper function to get coordinates for DI Yogyakarta regions
+
 const getCoordinatesForRegion = (regionName) => {
     const coordinates = {
         'Kulon Progo': { lat: -7.8, lng: 110.2 },
@@ -279,7 +279,7 @@ const getCoordinatesForRegion = (regionName) => {
         'Sleman': { lat: -7.6, lng: 110.35 },
         'Yogyakarta': { lat: -7.785, lng: 110.375 },
         'Kota Yogyakarta': { lat: -7.785, lng: 110.375 },
-        // Default fallback for any other region names
+        
         'default': { lat: -7.7956, lng: 110.3695 }
     }
     
@@ -309,7 +309,7 @@ const addChoroplethLayer = (geojson, data) => {
         map.removeLayer(geojsonLayer)
     }
 
-    // Create a mapping of region names to values
+    
     const dataMap = {}
     if (data.labels && data.datasets && data.datasets[0]) {
         data.labels.forEach((label, index) => {
@@ -363,18 +363,18 @@ const addChoroplethLayer = (geojson, data) => {
         }
     }).addTo(map)
 
-    // Fit map to GeoJSON bounds
+    
     map.fitBounds(geojsonLayer.getBounds())
 }
 
-// Download function for map
+
 const downloadChart = () => {
     if (!map) {
         console.error('Map not initialized')
         return
     }
 
-    // Use leaflet-image or html2canvas to capture map
+    
     import('html2canvas').then(html2canvas => {
         const mapElement = map.getContainer()
         
@@ -382,18 +382,18 @@ const downloadChart = () => {
             useCORS: true,
             allowTaint: true,
             backgroundColor: '#ffffff',
-            scale: 2, // Higher quality
+            scale: 2, 
             width: mapElement.offsetWidth,
             height: mapElement.offsetHeight
         }).then(canvas => {
-            // Create download link
+            
             const link = document.createElement('a')
             link.download = `peta-choropleth-${props.title || 'visualization'}-${new Date().toISOString().split('T')[0]}.png`
             link.href = canvas.toDataURL('image/png')
             link.click()
         }).catch(error => {
             console.error('Error downloading map:', error)
-            // Fallback: open map in new window for manual save
+            
             const mapElement = map.getContainer()
             const newWindow = window.open('', '_blank')
             newWindow.document.write(`
@@ -409,24 +409,24 @@ const downloadChart = () => {
         })
     }).catch(error => {
         console.error('html2canvas not available:', error)
-        // Simple fallback - print dialog
+        
         window.print()
     })
 }
 
-// Expose download function
+
 defineExpose({ downloadChart })
 
 const addPointMarkers = (pointData) => {
     pointData.forEach(point => {
-        // Create custom marker with color based on value
+        
         const maxValue = Math.max(...pointData.map(p => p.value))
         const intensity = point.value / maxValue
         const color = intensity > 0.7 ? '#ef874b' : intensity > 0.4 ? '#50829b' : '#748d63'
         
-        // Create circle marker instead of default marker
+        
         const marker = L.circleMarker([point.lat, point.lng], {
-            radius: 8 + (intensity * 12), // Size based on value
+            radius: 8 + (intensity * 12), 
             fillColor: color,
             color: '#fff',
             weight: 2,
@@ -441,7 +441,7 @@ const addPointMarkers = (pointData) => {
         
         marker.addTo(map)
         
-        // Add hover effects
+        
         marker.on('mouseover', function(e) {
             this.setStyle({
                 radius: this.options.radius + 3,
@@ -485,13 +485,13 @@ const addChoroplethWithGeojson = (geojson, pointData, selectedVariable, customVa
         map.removeLayer(geojsonLayer)
     }
 
-    // Create mapping from point data or use custom map
+    
     const valueMap = customValueMap || {}
     const values = []
     
     if (!customValueMap) {
         pointData.forEach(point => {
-            // Get value directly from point object (flat structure)
+            
             const value = selectedVariable && point[selectedVariable] ? 
                 parseFloat(point[selectedVariable]) : 
                 parseFloat(point.value) || 0
@@ -505,29 +505,29 @@ const addChoroplethWithGeojson = (geojson, pointData, selectedVariable, customVa
     const minValue = Math.min(...values)
     const maxValue = Math.max(...values)
 
-    // PKL theme color scale function
+    
     const getColor = (value) => {
-        if (maxValue === minValue) return '#ef874b' // PKL orange
+        if (maxValue === minValue) return '#ef874b' 
         
         const ratio = (value - minValue) / (maxValue - minValue)
         
-        // PKL theme colors: light cream to dark brown
-        if (ratio < 0.1) return '#FFFBDF'      // Very light cream
-        else if (ratio < 0.2) return '#FFF4CC' // Light cream
-        else if (ratio < 0.4) return '#FFEBB3' // Cream
-        else if (ratio < 0.6) return '#FFD580' // Light orange
-        else if (ratio < 0.8) return '#EF874B' // PKL orange
-        else return '#7A2509'                   // PKL dark brown
+        
+        if (ratio < 0.1) return '#FFFBDF'      
+        else if (ratio < 0.2) return '#FFF4CC' 
+        else if (ratio < 0.4) return '#FFEBB3' 
+        else if (ratio < 0.6) return '#FFD580' 
+        else if (ratio < 0.8) return '#EF874B' 
+        else return '#7A2509'                   
     }
 
     geojsonLayer = L.geoJSON(geojson, {
         style: (feature) => {
             const regionId = feature.properties.id || feature.properties.ID  
             const regionName = feature.properties.name || feature.properties.NAME_2 || feature.properties.NAMOBJ
-            // Try exact match first, then partial match
+            
             let value = valueMap[regionId] || 0
             if (value === 0) {
-                // Try to find partial matches for common name variations
+                
                 const matchKey = Object.keys(valueMap).find(key => 
                     key.toLowerCase().includes(regionName.toLowerCase()) ||
                     regionName.toLowerCase().includes(key.toLowerCase())
@@ -539,10 +539,10 @@ const addChoroplethWithGeojson = (geojson, pointData, selectedVariable, customVa
                 fillColor: getColor(value),
                 weight: 2.5,
                 opacity: 1,
-                color: '#5e1d07',    // Darker PKL brown border
+                color: '#5e1d07',    
                 dashArray: '',
                 fillOpacity: 0.75,
-                smoothFactor: 1.0    // Better polygon smoothing
+                smoothFactor: 1.0    
             }
         },
         onEachFeature: (feature, layer) => {
@@ -562,7 +562,7 @@ const addChoroplethWithGeojson = (geojson, pointData, selectedVariable, customVa
                     const layer = e.target
                     layer.setStyle({
                         weight: 4,
-                        color: '#3d1305',    // Very dark PKL brown on hover
+                        color: '#3d1305',    
                         dashArray: '',
                         fillOpacity: 0.85
                     })
@@ -575,14 +575,14 @@ const addChoroplethWithGeojson = (geojson, pointData, selectedVariable, customVa
         }
     }).addTo(map)
 
-    // Fit map to GeoJSON bounds
+    
     map.fitBounds(geojsonLayer.getBounds())
 }
 </script>
 
 <template>
     <div class="w-full relative">
-        <!-- Variable Selector -->
+        
         <div 
             v-if="availableVariables && availableVariables.length > 1" 
             class="variable-selector absolute top-4 left-4 z-50 control-panel rounded-lg shadow-lg border border-gray-200 p-3"
@@ -599,7 +599,7 @@ const addChoroplethWithGeojson = (geojson, pointData, selectedVariable, customVa
             </select>
         </div>
 
-        <!-- Legend -->
+        
         <div 
             v-if="showLegend && legendItems.length > 0" 
             class="legend-container absolute top-4 right-4 z-50 control-panel rounded-lg shadow-lg border border-gray-200 p-4"
@@ -617,7 +617,7 @@ const addChoroplethWithGeojson = (geojson, pointData, selectedVariable, customVa
             </div>
         </div>
 
-        <!-- Interpretation Panel -->
+        
         <div 
             v-if="interpretation" 
             class="interpretation-panel absolute bottom-4 left-4 right-4 z-50 control-panel rounded-lg shadow-lg border border-gray-200 p-4"
@@ -648,7 +648,7 @@ const addChoroplethWithGeojson = (geojson, pointData, selectedVariable, customVa
     margin: 0;
 }
 
-/* Control panels styling */
+
 .control-panel {
     background: rgba(255, 255, 255, 0.95);
     backdrop-filter: blur(4px);
@@ -678,7 +678,7 @@ const addChoroplethWithGeojson = (geojson, pointData, selectedVariable, customVa
     }
 }
 
-/* Responsive adjustments */
+
 @media (max-width: 768px) {
     .variable-selector {
         top: 0.5rem;

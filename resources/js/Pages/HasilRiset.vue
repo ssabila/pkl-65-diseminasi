@@ -3,14 +3,14 @@ import { Head } from '@inertiajs/vue3'
 import { computed, ref, onMounted, onUnmounted } from 'vue'
 import Sidebar from '@/Components/Sidebar.vue'
 
-// --- Existing Imports ---
+
 import ApexBarChart from '@/Components/Charts/ApexBarChart.vue'
 import ApexDonutChart from '@/Components/Charts/ApexDonutChart.vue'
 import ApexLineChart from '@/Components/Charts/ApexLineChart.vue'
 import ApexAreaChart from '@/Components/Charts/ApexAreaChart.vue'
 import LeafletMap from '@/Components/Charts/LeafletMap.vue'
 
-// --- New Imports ---
+
 import ApexStackedBarChart from '@/Components/Charts/ApexStackedBarChart.vue'
 import ApexStackedBar100Chart from '@/Components/Charts/ApexStackedBar100Chart.vue'
 import ApexGroupedBarChart from '@/Components/Charts/ApexGroupedBarChart.vue'
@@ -31,8 +31,9 @@ const props = defineProps({
 })
 
 const pklColors = ['#ef874b', '#50829b', '#748d63', '#fcda7b', '#8174a0', '#f69a5c'];
+const subSubTopics = ['Demografi', 'Ekonomi', 'Pola Kerja', 'Umum', 'Wilayah'];
 
-// --- Component Mapping ---
+
 const chartComponents = {
     'bar': ApexBarChart, 'bar-chart': ApexBarChart,
     'pie': ApexDonutChart, 'pie-chart': ApexDonutChart, 'donut': ApexDonutChart, 'donut-chart': ApexDonutChart,
@@ -47,12 +48,12 @@ const chartComponents = {
     'pyramid': ApexPopulationPyramidChart, 'venn': VennDiagramChart
 };
 
-// --- Sample Data dengan KATEGORI ---
+
 const sampleVisualizations = [
     {
         id: 'demo-pyramid',
         title: 'Piramida Penduduk',
-        category: 'Demografi', // Kategori Baru
+        category: 'Demografi', 
         type: { type_code: 'pyramid', type_name: 'Population Pyramid' },
         chart_data: {
             labels: ['17-20', '21-25', '26-30', '31-35', '36-40', '41-45', '46+'],
@@ -79,7 +80,7 @@ const sampleVisualizations = [
     {
         id: 'demo-grouped-stacked',
         title: 'Pendapatan Mitra',
-        category: 'Ekonomi', // Kategori Baru
+        category: 'Ekonomi', 
         type: { type_code: 'grouped-stacked-bar', type_name: 'Grouped Stacked Bar' },
         chart_data: {
             labels: ['Q1', 'Q2', 'Q3', 'Q4'],
@@ -109,7 +110,7 @@ const sampleVisualizations = [
     {
         id: 'demo-heatmap',
         title: 'Jam Sibuk',
-        category: 'Pola Kerja', // Kategori Baru
+        category: 'Pola Kerja', 
         type: { type_code: 'heatmap', type_name: 'Heatmap' },
         chart_data: {
             categories: ['08:00', '12:00', '16:00', '20:00'],
@@ -134,7 +135,7 @@ const sampleVisualizations = [
     {
         id: 'demo-map',
         title: 'Peta Persebaran',
-        category: 'Wilayah', // Kategori Baru
+        category: 'Wilayah', 
         type: { type_code: 'map', type_name: 'Map' },
         chart_data: {
             pointData: [
@@ -147,27 +148,27 @@ const sampleVisualizations = [
     }
 ];
 
-// --- Logic Data & Tab ---
+
 const chartRefs = ref({});
 const setChartRef = (el, id) => { if (el) chartRefs.value[id] = el; };
 
-// Menggabungkan data Props dan Sample
+
 const mergedVisualizations = computed(() => {
-    // Jika data dari DB tidak punya kategori, kita masukkan ke kategori 'Umum'
+    
     const dbData = props.visualizations.map(v => ({ ...v, category: v.category || 'Umum' }));
     return [...dbData, ...sampleVisualizations];
 });
 
-// Mendapatkan daftar kategori unik
+
 const categories = computed(() => {
     const cats = mergedVisualizations.value.map(v => v.category || 'Lainnya');
-    return [...new Set(cats)].sort(); // Unik dan urut abjad
+    return [...new Set([...subSubTopics, ...cats])];
 });
 
-// State Tab Aktif (Default ke kategori pertama)
+
 const activeTab = ref('');
 
-// Set tab pertama saat data siap
+
 onMounted(() => {
     checkMobile();
     window.addEventListener('resize', checkMobile);
@@ -178,12 +179,12 @@ onMounted(() => {
     }
 });
 
-// Filter Visualisasi berdasarkan Tab Aktif
+
 const filteredVisualizations = computed(() => {
     return mergedVisualizations.value.filter(v => (v.category || 'Lainnya') === activeTab.value);
 });
 
-// --- Helper Functions ---
+
 const getChartComponent = (typeCode) => chartComponents[typeCode] || null;
 
 const formatChartData = (vis) => {
@@ -197,7 +198,7 @@ const formatChartData = (vis) => {
         if (rawData.labels && Array.isArray(rawData.datasets)) return rawData;
         if (rawData.categories && Array.isArray(rawData.datasets)) return { labels: rawData.categories, datasets: rawData.datasets, ...rawData };
         
-        // Fallback layout lama
+        
         if (rawData.categories && Array.isArray(rawData.series)) return { labels: rawData.categories, datasets: rawData.series };
         if (rawData.labels && Array.isArray(rawData.series)) return { labels: rawData.labels, datasets: rawData.series };
         
@@ -211,7 +212,7 @@ const triggerDownload = (id) => {
     if (chartComponent && typeof chartComponent.downloadChart === 'function') chartComponent.downloadChart();
 };
 
-// --- Mobile Sidebar Logic ---
+
 const isMobile = ref(false);
 const isSidebarOpen = ref(false);
 const checkMobile = () => {
@@ -327,7 +328,7 @@ onUnmounted(() => {
                         <div class="bg-[#FDFBF7] px-8 py-8 border-t border-orange-100/50">
                             <div class="flex items-start gap-4">
                                 <div class="mt-1 w-8 h-8 rounded-full bg-pkl-compliment-teal/10 flex items-center justify-center text-pkl-compliment-teal shrink-0">
-                                    <span class="text-lg">💡</span>
+                                    <span class="text-lg"></span>
                                 </div>
                                 <div>
                                     <h3 class="font-bold text-sm text-gray-800 uppercase tracking-wide mb-1">Insight Utama</h3>
@@ -355,7 +356,7 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
-/* Animation for Tab Switching */
+
 @keyframes fadeInUp {
     from { opacity: 0; transform: translateY(20px); }
     to { opacity: 1; transform: translateY(0); }

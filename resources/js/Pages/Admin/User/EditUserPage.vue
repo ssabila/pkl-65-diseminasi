@@ -91,12 +91,12 @@ const deleteUser = () => {
             <section class="p-3 sm:p-6 bg-[var(--color-bg)]">
                 <div
                     class="bg-[var(--color-surface)] rounded-xl shadow-sm border border-[var(--color-border)] overflow-hidden">
-                    <!-- Tab Navigation -->
+                    
                     <div class="px-3 sm:px-6 bg-[var(--color-surface-muted)]">
                         <Tabs v-model="activeTab" :tabs="tabs" />
                     </div>
 
-                    <!-- Tab content with smooth transitions -->
+                    
                     <section class="relative">
                         <div class="relative">
                             <form @submit.prevent="submit">
@@ -111,7 +111,7 @@ const deleteUser = () => {
                                             </div>
 
                                             <div class="space-y-4">
-                                                <!-- Show read-only role for superuser -->
+                                                
                                                 <div v-if="props.user.is_superuser" class="space-y-2">
                                                     <label class="block text-sm font-medium text-[var(--color-text)]">
                                                         Assigned role
@@ -129,7 +129,7 @@ const deleteUser = () => {
                                                     </p>
                                                 </div>
 
-                                                <!-- Show editable role select for regular users -->
+                                                
                                                 <FormSelect v-else v-model="form.role" :options="roles.data"
                                                     option-label="name" option-value="id" name="role"
                                                     label="Assigned role" :error="form.errors.role" />
@@ -161,7 +161,7 @@ const deleteUser = () => {
                                                     Danger Zone
                                                 </h3>
 
-                                                <!-- Delete Account -->
+                                                
                                                 <div
                                                     class="p-3 sm:p-4 bg-red-50 dark:bg-red-900/20 rounded-lg border border-red-200 dark:border-red-700">
                                                     <h4
