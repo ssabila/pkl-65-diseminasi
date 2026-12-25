@@ -1,6 +1,6 @@
-# Aplikasi Diseminasi Riset dan Visualisasi Data
+# Diseminasi Riset dan Visualisasi Data PKL 65
 
-Aplikasi web untuk menyajikan hasil riset dalam bentuk data terstruktur, dokumen, dashboard, dan visualisasi interaktif.
+Aplikasi web untuk menyajikan hasil riset dalam bentuk data terstruktur, dokumen, dashboard, dan visualisasi interaktif. Terdiri dari halaman landing page, dashboard diseminasi, dan dashboard admin. 
 
 Teknologi utama:
 
